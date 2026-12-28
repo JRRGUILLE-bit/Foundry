@@ -65,8 +65,7 @@
     }
   }
 
-  async function probeServer(url) {
-    const controller = new AbortController();
+  async function probeServer(url, controller) {
     const timeout = window.setTimeout(() => controller.abort(), PROBE_TIMEOUT);
 
     try {
@@ -86,17 +85,27 @@
     }
   }
 
+  let active = null;
+  let timer = null;
+
   async function refreshStatus(showChecking = false) {
+    if (document.visibilityState !== "visible") return;
+    // A slow request must not overwrite the next polling cycle.
+    active?.abort();
+    const controller = new AbortController();
+    active = controller;
     if (showChecking) setState("checking");
 
     try {
       const response = await fetch(`${STATUS_URL}?t=${Date.now()}`, {
-        cache: "no-store"
+        cache: "no-store",
+        signal: controller.signal
       });
 
       if (!response.ok) throw new Error("Status file unavailable");
 
       const status = await response.json();
+      if (active !== controller) return;
 
       // The status monitor is informational only. The actual button target is
       // intentionally fixed to the current Foundry game endpoint above.
@@ -105,17 +114,28 @@
         return;
       }
 
-      const reachable = await probeServer(FOUNDRY_URL);
-      setState(reachable ? "online" : "offline");
+      const reachable = await probeServer(FOUNDRY_URL, controller);
+      if (active === controller) setState(reachable ? "online" : "offline");
     } catch {
-      setState("offline");
+      if (active === controller) setState("offline");
+    } finally {
+      if (active === controller) active = null;
     }
   }
 
-  refreshStatus(true);
-  window.setInterval(() => refreshStatus(false), POLL_INTERVAL);
+  function syncPolling() {
+    if (document.visibilityState !== "visible") {
+      window.clearInterval(timer);
+      timer = null;
+      active?.abort();
+      active = null;
+      return;
+    }
+    if (timer !== null) return;
+    timer = window.setInterval(() => refreshStatus(false), POLL_INTERVAL);
+    refreshStatus(true);
+  }
 
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") refreshStatus(true);
-  });
+  document.addEventListener("visibilitychange", syncPolling);
+  syncPolling();
 })();
