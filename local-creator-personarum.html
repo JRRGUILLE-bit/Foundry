@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080705">
+  <meta name="description" content="Creator Personarum: abrí el libro y empezá a crear tu próximo aventurero.">
+  <title>Creator Personarum | El Foundry de la Banda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=IM+Fell+English&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="creator-personarum.css?v=20261101-1">
+</head>
+<body class="creator-personarum-page">
+  <main id="creator-app">
+    <section id="creator-stage" class="creator-stage" aria-label="Introducción cinematográfica de Creator Personarum">
+      <div id="creator-final-frame" class="creator-final-frame" hidden>
+        <img
+          src="creator-personarum-final-frame.png"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+        >
+      </div>
+
+      <video
+        id="creator-intro-video"
+        class="creator-cinematic-video"
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+        poster="creator-personarum-final-frame.png"
+        aria-label="Introducción cinematográfica del libro"
+      >
+        <source src="creador%20intro.mp4" type="video/mp4">
+      </video>
+
+      <video
+        id="creator-outro-video"
+        class="creator-cinematic-video"
+        muted
+        playsinline
+        preload="auto"
+        hidden
+        aria-label="Transición cinematográfica hacia el creador de personajes"
+      >
+        <source src="creador%20outro.mp4" type="video/mp4">
+      </video>
+
+      <div class="creator-vignette" aria-hidden="true"></div>
+
+      <button
+        type="button"
+        id="creator-skip-animation"
+        class="creator-skip-animation"
+        aria-label="Saltar introducción"
+        hidden
+      >SALTAR INTRO</button>
+
+      <section id="creator-welcome-panel" class="creator-welcome-panel" hidden aria-labelledby="creator-welcome-title">
+        <h1 id="creator-welcome-title">Creator Personarum</h1>
+        <label class="creator-welcome-player-field" for="creator-player-name">
+          <span>NOMBRE DEL JUGADOR / PLAYER NAME</span>
+          <input
+            id="creator-player-name"
+            name="playerName"
+            type="text"
+            maxlength="80"
+            autocomplete="name"
+            required
+            placeholder="Tu nombre"
+          >
+        </label>
+        <button type="button" id="creator-start-button" class="creator-primary-button">Crear tu personaje</button>
+      </section>
+
+    </section>
+
+    <section id="creator-workspace" class="creator-workspace" hidden tabindex="-1" aria-labelledby="creator-path-title">
+      <header class="creator-workspace-header">
+        <a href="local-index.html" class="creator-home-link">← VOLVER A EL FOUNDRY DE LA BANDA</a> <a href="transfer.html">Importar opciones locales</a>
+        <span class="creator-workspace-code">REGISTRUM // PERSONARUM</span>
+        <button type="button" id="creator-language-toggle" class="creator-language-toggle" aria-label="Switch language to English" title="Switch language to English">ENGLISH</button>
+      </header>
+
+      <section id="creator-path-choice" class="creator-path-choice" aria-labelledby="creator-path-title">
+        <p class="creator-eyebrow">ANTES DE EMPEZAR // ELEGÍ TU CAMINO</p>
+        <h1 id="creator-path-title" tabindex="-1">¿YA SABÉS QUÉ PERSONAJE QUERÉS JUGAR?</h1>
+        <p class="creator-choice-intro">No hay una única manera de crear un aventurero. Podés traer una idea que ya te entusiasma o dejar que el mundo te ayude a encontrarla.</p>
+
+        <div class="creator-path-cards">
+          <button type="button" id="creator-known-path-button" class="creator-path-card">
+            <span class="creator-path-number">CAMINO 01</span>
+            <span class="creator-path-icon" aria-hidden="true">⚔</span>
+            <span class="creator-path-title">YA SÉ LO QUE QUIERO JUGAR</span>
+            <span class="creator-path-subtitle">Tengo un personaje en la cabeza.</span>
+            <span class="creator-path-description">Traé esa idea: su personalidad, su pasado, lo que sabe hacer o lo que lo mueve. Vamos a darle forma sin apagar lo que ya imaginaste.</span>
+            <span class="creator-path-promise">AL FINAL: elegís su procedencia y consultás el contexto oficial del Atlas.</span>
+            <span class="creator-path-action">CREAR MI PERSONAJE <span aria-hidden="true">↗</span></span>
+          </button>
+
+          <button type="button" id="creator-explore-path-button" class="creator-path-card creator-path-card-explore">
+            <span class="creator-path-number">CAMINO 02</span>
+            <span class="creator-path-icon" aria-hidden="true">✦</span>
+            <span class="creator-path-title">TODAVÍA NO LO SÉ</span>
+            <span class="creator-path-subtitle">Quiero explorar el mundo.</span>
+            <span class="creator-path-description">Descubrí sus distintas regiones, sus culturas, sus tensiones y sus misterios. Quizá el lugar que te atraiga te muestre qué personaje querés interpretar.</span>
+            <span class="creator-path-promise">AL FINAL: elegís una procedencia y usás el mundo como punto de partida para su historia.</span>
+            <span class="creator-path-action">EXPLORAR EL MUNDO <span aria-hidden="true">↗</span></span>
+          </button>
+        </div>
+
+        <p class="creator-choice-footnote">Tu elección no te encierra en un camino: podés cambiar de idea mientras creás.</p>
+      </section>
+
+      <section id="creator-explore-step" hidden aria-hidden="true"><p id="creator-explore-status"></p></section>
+
+      <section id="creator-origin-step" class="creator-origin-step" hidden aria-labelledby="creator-origin-title">
+        <div class="creator-origin-intro">
+          <p class="creator-eyebrow">CAMINO 02 // EXPLORAR EL MAPA</p>
+          <h1 id="creator-origin-title" tabindex="-1">¿DE DÓNDE VIENE TU PERSONAJE?</h1>
+          <p class="creator-origin-lead">Tocá un punto o un área del mapa para leer su ficha del Atlas. Podés visitar todos los lugares que quieras, compararlos y elegir uno como origen. Elegir un origen no fija tu linaje, tu clase ni tu fe.</p>
+          <button type="button" id="creator-back-to-explore-from-origin" class="creator-back-link">← VOLVER A ELEGIR CAMINO</button>
+        </div>
+
+        <div class="creator-origin-layout">
+          <div class="creator-map-column">
+            <div class="creator-map-toolbar" role="group" aria-label="Controles del mapa">
+              <button type="button" id="creator-map-zoom-out" class="creator-map-tool" aria-label="Alejar el mapa">−</button>
+              <button type="button" id="creator-map-zoom-in" class="creator-map-tool" aria-label="Acercar el mapa">+</button>
+              <button type="button" id="creator-map-zoom-reset" class="creator-map-tool creator-map-tool-wide">VER TODO</button>
+              <span class="creator-map-hint">Con el mapa ampliado, desplazalo con la rueda o con el dedo.</span>
+            </div>
+            <div id="creator-map-viewport" class="creator-map-viewport">
+              <div id="creator-map-canvas" class="creator-map-canvas">
+                <img id="creator-map-image" class="creator-map-image" src="creator-personarum-mapa-sin-texto.jpg" width="1024" height="765" decoding="async" alt="Mapa de pergamino del mundo: dos continentes separados por un estrecho, un continente menor al sur y archipiélagos dispersos en el océano.">
+                <svg id="creator-map-svg" class="creator-map-svg" viewBox="0 0 1024 765" role="group" aria-label="Lugares del mapa. Cada punto o área abre su ficha del Atlas."></svg>
+                <div id="creator-map-tooltip" class="creator-map-tooltip" role="presentation" hidden></div>
+              </div>
+            </div>
+            <p class="creator-map-legend" aria-hidden="true">
+              <span><i class="creator-legend-dot"></i> Lugar</span>
+              <span><i class="creator-legend-area"></i> Área del mapa</span>
+              <span><i class="creator-legend-origin"></i> Origen elegido</span>
+            </p>
+            <details id="creator-map-list" class="creator-map-list" open>
+              <summary>LISTA DE LUGARES</summary>
+              <div id="creator-map-list-body" class="creator-map-list-body"></div>
+            </details>
+          </div>
+
+          <aside id="creator-atlas-panel" class="creator-atlas-panel" aria-label="Ficha del Atlas">
+            <div id="creator-atlas-empty" class="creator-atlas-empty">
+              <p class="creator-eyebrow">ATLAS DEL MUNDO</p>
+              <h2>ELEGÍ UN LUGAR</h2>
+              <p>Tocá un punto o un área del mapa, o elegí un lugar de la lista, para leer su descripción, su capital, su gobierno, sus pueblos y sus creencias.</p>
+              <p>Los lugares que marcan solo un punto no tienen sus fronteras dibujadas en el mapa.</p>
+            </div>
+            <article id="creator-atlas-content" class="creator-atlas-content" hidden></article>
+          </aside>
+        </div>
+
+        <section id="creator-compare" class="creator-compare" aria-labelledby="creator-compare-title" hidden>
+          <h2 id="creator-compare-title">COMPARAR LUGARES</h2>
+          <p class="creator-compare-help">Podés comparar hasta tres lugares. Añadilos desde su ficha con «Añadir a la comparación».</p>
+          <div id="creator-compare-scroll" class="creator-compare-scroll"></div>
+        </section>
+
+        <p id="creator-map-status" class="creator-map-sr" role="status" aria-live="polite"></p>
+        <div class="creator-origin-bar">
+          <p id="creator-origin-bar-text" class="creator-draft-status" role="status" aria-live="polite">Todavía no elegiste un origen. Podés hacerlo ahora o más adelante.</p>
+          <div class="creator-origin-bar-actions">
+            <button type="button" id="creator-origin-clear" class="creator-secondary-button" hidden>QUITAR ORIGEN</button>
+            <button type="button" id="creator-origin-continue" class="creator-primary-button">CONTINUAR SIN ORIGEN POR AHORA <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="creator-draft-step" hidden>
+        <div class="creator-workspace-intro">
+        <p class="creator-eyebrow" id="creator-draft-eyebrow">CAMINO 01 // DAR FORMA A TU IDEA</p>
+        <h1 id="creator-workspace-title" tabindex="-1">TU PERSONAJE, COMO LO IMAGINASTE</h1>
+        <p id="creator-draft-description">Contanos lo esencial de ese aventurero que ya tenés en la cabeza. Podés dejar detalles para después.</p>
+        <p id="creator-origin-promise" class="creator-origin-promise">Al final del proceso, vas a poder elegir de qué región del mundo viene tu personaje y conocer la historia de su origen.</p>
+        <button type="button" id="creator-back-to-path-from-draft" class="creator-back-link">← CAMBIAR MI CAMINO</button>
+      </div>
+
+      <div class="creator-workspace-grid">
+        <form id="creator-draft-form" class="creator-draft-form" novalidate>
+          <header class="creator-form-heading">
+            <span id="creator-form-step-label">01 / IDENTIDAD</span>
+            <span id="creator-form-mode-label">BORRADOR LOCAL</span>
+          </header>
+          <div id="creator-origin-summary" class="creator-origin-summary" hidden>
+            <div class="creator-origin-summary-text">
+              <span class="creator-origin-summary-label">ORIGEN</span>
+              <strong id="creator-origin-summary-name">Todavía sin elegir</strong>
+              <span id="creator-origin-summary-meta"></span>
+            </div>
+            <button type="button" id="creator-origin-open-map" class="creator-secondary-button">ELEGIR EN EL MAPA</button>
+          </div>
+
+          <nav id="creator-known-wizard-navigation" class="creator-wizard-navigation" aria-label="Pasos de creación" hidden>
+            <button type="button" id="creator-wizard-back" class="creator-secondary-button">ANTERIOR</button>
+            <div class="creator-wizard-progress" aria-live="polite">
+              <p id="creator-wizard-progress">PASO 1 DE 5</p>
+              <h2 id="creator-wizard-title" tabindex="-1">Raza y variante</h2>
+              <p id="creator-wizard-description">Elegí una raza aprobada y completá sus elecciones antes de seguir.</p>
+            </div>
+            <button type="button" id="creator-wizard-next" class="creator-primary-button">CONTINUAR</button>
+          </nav>
+          <fieldset id="creator-draft-fields" class="creator-draft-fields" aria-label="Opciones del personaje">
+
+          <section id="creator-assignment-section" data-creator-wizard-step="1" class="creator-divine-section creator-field-wide creator-assignment-section" aria-labelledby="creator-assignment-title" hidden>
+            <div class="creator-divine-heading">
+              <span class="creator-divine-kicker">ASIGNACIÓN DEL DIRECTOR // APPENDIX</span>
+              <h2 id="creator-assignment-title">CARGÁ TU ASIGNACIÓN</h2>
+              <p>Elegí tu nombre. El nivel y los seis resultados se cargarán cuando la dirección complete tu asignación. El navegador recordará tu elección; no necesitás ingresar ningún código.</p>
+            </div>
+            <label class="creator-field creator-field-wide" for="creator-assignment-player">
+              <span>JUGADOR</span>
+              <select id="creator-assignment-player" autocomplete="off" required disabled>
+                <option value="">Cargando jugadores asignados…</option>
+              </select>
+            </label>
+            <button type="button" id="creator-assignment-load" class="creator-secondary-button" disabled>CARGAR NIVEL Y RESULTADOS</button>
+            <p id="creator-assignment-status" class="creator-deity-guidance" role="status" aria-live="polite">Elegí tu nombre. El navegador recordará tu elección; no necesitás ingresar ningún código.</p>
+            <div id="creator-assignment-summary" class="creator-assignment-summary" hidden>
+              <p><strong>Nivel asignado por el Director:</strong> <span id="creator-assignment-level">—</span></p>
+              <p><strong>Seis resultados asignados por el Director:</strong></p>
+              <ol id="creator-assignment-rolls"></ol>
+              <section id="creator-ability-assignment" class="creator-ability-assignment" aria-labelledby="creator-ability-assignment-title" hidden>
+                <h3 id="creator-ability-assignment-title">ASIGNÁ TUS SEIS CARACTERÍSTICAS</h3>
+                <p class="creator-deity-guidance">Elegí un resultado distinto para cada característica. Son valores base: todavía no incluyen incrementos raciales ni otros modificadores.</p>
+                <div class="creator-ability-assignment-grid">
+                  <label class="creator-field" for="creator-ability-assignment-str"><span>Fuerza / Strength</span><select id="creator-ability-assignment-str" autocomplete="off" disabled><option value="">Cargá la asignación primero…</option></select></label>
+                  <label class="creator-field" for="creator-ability-assignment-dex"><span>Destreza / Dexterity</span><select id="creator-ability-assignment-dex" autocomplete="off" disabled><option value="">Cargá la asignación primero…</option></select></label>
+                  <label class="creator-field" for="creator-ability-assignment-con"><span>Constitución / Constitution</span><select id="creator-ability-assignment-con" autocomplete="off" disabled><option value="">Cargá la asignación primero…</option></select></label>
+                  <label class="creator-field" for="creator-ability-assignment-int"><span>Inteligencia / Intelligence</span><select id="creator-ability-assignment-int" autocomplete="off" disabled><option value="">Cargá la asignación primero…</option></select></label>
+                  <label class="creator-field" for="creator-ability-assignment-wis"><span>Sabiduría / Wisdom</span><select id="creator-ability-assignment-wis" autocomplete="off" disabled><option value="">Cargá la asignación primero…</option></select></label>
+                  <label class="creator-field" for="creator-ability-assignment-cha"><span>Carisma / Charisma</span><select id="creator-ability-assignment-cha" autocomplete="off" disabled><option value="">Cargá la asignación primero…</option></select></label>
+                </div>
+                <p id="creator-ability-assignment-status" class="creator-deity-guidance" role="status" aria-live="polite">Cargá y verificá tu asignación para distribuir las seis tiradas.</p>
+              </section>
+            </div>
+          </section>
+
+          <label class="creator-field creator-field-wide" for="creator-character-name" data-creator-wizard-step="1">
+            <span>NOMBRE DEL AVENTURERO</span>
+            <input
+              id="creator-character-name"
+              name="characterName"
+              type="text"
+              maxlength="80"
+              autocomplete="off"
+              placeholder="¿Cómo lo llamarán las crónicas?"
+            >
+          </label>
+
+          <label class="creator-field creator-field-wide" for="creator-skill-language" data-creator-wizard-step="1">
+            <span>IDIOMA DE LAS HABILIDADES / SKILL LANGUAGE</span>
+            <select id="creator-skill-language" name="skillLanguage">
+              <option value="es" selected>Español</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+
+          <label class="creator-field" for="creator-race" data-creator-wizard-step="1">
+            <span>RAZA / SPECIES</span>
+            <select id="creator-race" name="raceFamily">
+              <option value="">Cargando razas aprobadas por el canon de campaña…</option>
+            </select>
+          </label>
+          <label id="creator-subrace-field" class="creator-field" for="creator-subrace" data-creator-wizard-step="1" hidden>
+            <span id="creator-subrace-label">SUBRAZA / VARIANTE</span>
+            <select id="creator-subrace" name="subrace" disabled>
+              <option value="">Elegí una raza primero…</option>
+            </select>
+          </label>
+          <input type="hidden" id="creator-dragonborn-ancestry" name="dragonbornAncestry" value="" data-creator-wizard-step="1">
+          <select id="creator-lineage" name="lineage" data-creator-wizard-step="1" hidden aria-hidden="true">
+            <option value="">Cargando opciones aprobadas por el canon de campaña…</option>
+          </select>
+
+          <section id="creator-lineage-skills-section" data-creator-wizard-step="1" class="creator-divine-section creator-field-wide" aria-labelledby="creator-lineage-skills-title">
+            <div class="creator-divine-heading">
+              <span class="creator-divine-kicker">CATÁLOGO PERMITIDO // D&D 5E LEGACY</span>
+              <h2 id="creator-lineage-skills-title">HABILIDADES DEL LINAJE</h2>
+              <p>Algunos linajes conceden habilidades automáticamente o permiten elegir entre varias. Las opciones que ya te concede la clase o el trasfondo no se vuelven a contar aquí.</p>
+            </div>
+            <ul id="creator-lineage-skills-list" class="creator-deity-details" aria-live="polite">
+              <li>Elegí un linaje para consultar sus habilidades.</li>
+            </ul>
+            <input type="hidden" id="creator-selected-lineage-skills" name="selectedLineageSkills" value="[]">
+            <p id="creator-lineage-skills-status" class="creator-deity-guidance" role="status" aria-live="polite">La selección se guarda en el borrador.</p>
+          </section>
+
+          <section id="creator-lineage-languages-section" data-creator-wizard-step="1" class="creator-divine-section creator-field-wide" aria-labelledby="creator-lineage-languages-title">
+            <div class="creator-divine-heading">
+              <span class="creator-divine-kicker">CATÁLOGO PERMITIDO // D&D 5E LEGACY</span>
+              <h2 id="creator-lineage-languages-title">IDIOMAS DEL LINAJE</h2>
+              <p>Muestra los idiomas que concede automáticamente la especie o variante. Las elecciones de idiomas opcionales se añadirán por separado.</p>
+            </div>
+            <ul id="creator-lineage-languages-list" class="creator-deity-details" aria-live="polite">
+              <li>Elegí un linaje para consultar sus idiomas.</li>
+            </ul>
+            <p id="creator-lineage-languages-status" class="creator-deity-guidance" role="status" aria-live="polite">Los datos proceden del catálogo permitido.</p>
+          </section>
+
+          <label id="creator-custom-lineage-field" data-creator-wizard-step="1" class="creator-field creator-field-wide" for="creator-custom-lineage" hidden>
+            <span>NOMBRE DEL LINAJE PERSONALIZADO</span>
+            <input id="creator-custom-lineage" name="customLineage" type="text" maxlength="80" autocomplete="off" placeholder="Escribí cualquier otro linaje permitido por la campaña">
+          </label>
+
+          <label class="creator-field" for="creator-character-class" data-creator-wizard-step="2">
+            <span>CLASE</span>
+            <select id="creator-character-class" name="characterClass">
+              <option value="">Cargando clases aprobadas por el canon de campaña…</option>
+            </select>
+          </label>
+
+          <section id="creator-class-skills-section" data-creator-wizard-step="2" class="creator-divine-section creator-field-wide" aria-labelledby="creator-class-skills-title">
+            <div class="creator-divine-heading">
+              <span class="creator-divine-kicker">CANON DE CAMPAÑA // LEGACY/2014</span>
+              <h2 id="creator-class-skills-title">HABILIDADES DISPONIBLES POR CLASE</h2>
+              <p>Marcá las habilidades que querés para tu personaje. La lista respeta las opciones y la cantidad permitida por la clase; estas elecciones son independientes de las del trasfondo.</p>
+            </div>
+            <ul id="creator-class-skills-list" class="creator-deity-details" aria-live="polite">
+              <li>Elegí una clase para seleccionar sus habilidades.</li>
+            </ul>
+            <input type="hidden" id="creator-selected-class-skills" name="selectedClassSkills" value="[]">
+            <p id="creator-class-skills-status" class="creator-deity-guidance" role="status" aria-live="polite">Las elecciones se guardan en el borrador.</p>
+          </section>
+
+          <label class="creator-field" for="creator-subclass" data-creator-wizard-step="2">
+            <span id="creator-subclass-label">SUBCLASE</span>
+            <select id="creator-subclass" name="subclass" disabled>
+              <option value="">Elegí una clase primero…</option>
+            </select>
+          </label>
+
+          <label id="creator-chain-familiar-field" data-creator-wizard-step="2" class="creator-field creator-field-wide" for="creator-chain-familiar" hidden>
+            <span>FAMILIAR DEL PACTO DE LA CADENA (BRUJO, NIVEL 3+)</span>
+            <select id="creator-chain-familiar" name="selectedChainFamiliar">
+              <option value="">Aún sin elegir (opcional)</option>
+              <option value="Imp">Imp — diablo infernal</option>
+              <option value="Pseudodragon">Pseudodragón</option>
+              <option value="Sprite">Sprite</option>
+            </select>
+            <p class="creator-deity-guidance">El quasit no está disponible: es un demonio del Abismo. Esta selección se conserva en el borrador y en el JSON exportado.</p>
+          </label>
+
+          <label id="creator-feat-field" data-creator-wizard-step="2" class="creator-field creator-field-wide" for="creator-feat" hidden>
+            <span>DOTE (SI CORRESPONDE POR LAS REGLAS DEL PERSONAJE)</span>
+            <select id="creator-feat" name="feat" disabled>
+              <option value="">Cargando dotes permitidas…</option>
+            </select>
+          </label>
+          <p id="creator-feat-details" data-creator-wizard-step="2" class="creator-deity-details creator-field-wide" role="status" aria-live="polite" hidden>Solo se muestran dotes aprobadas explícitamente en el canon de campaña.</p>
+
+          <section id="creator-spells-section" data-creator-wizard-step="2" class="creator-divine-section creator-field-wide" aria-labelledby="creator-spells-title">
+            <div class="creator-divine-heading">
+              <span class="creator-divine-kicker">CANON DE CAMPAÑA</span>
+              <h2 id="creator-spells-title">CONJUROS</h2>
+              <p>Explorá los conjuros disponibles para la clase elegida, filtrá por nivel del conjuro y agregá los que quieras considerar para este borrador.</p>
+            </div>
+            <label class="creator-field" for="creator-spell-level">
+              <span>NIVEL DEL CONJURO</span>
+              <select id="creator-spell-level" name="spellLevel" disabled>
+                <option value="">Todos los niveles</option>
+                <option value="0">Trucos (nivel 0)</option>
+                <option value="1">Nivel 1</option>
+                <option value="2">Nivel 2</option>
+                <option value="3">Nivel 3</option>
+                <option value="4">Nivel 4</option>
+                <option value="5">Nivel 5</option>
+                <option value="6">Nivel 6</option>
+                <option value="7">Nivel 7</option>
+                <option value="8">Nivel 8</option>
+                <option value="9">Nivel 9</option>
+              </select>
+            </label>
+            <label class="creator-field creator-field-wide" for="creator-spell-choice">
+              <span>CONJURO DISPONIBLE PARA ESTA CLASE</span>
+              <select id="creator-spell-choice" name="spellChoice" disabled>
+                <option value="">Primero elegí una clase…</option>
+              </select>
+            </label>
+            <label id="creator-summon-fiend-form-field" class="creator-field creator-field-wide" for="creator-summon-fiend-form" hidden>
+              <span>FORMA DE SUMMON FIEND (DEMON PROHIBIDO)</span>
+              <select id="creator-summon-fiend-form" name="summonFiendForm" disabled>
+                <option value="">Elegí una forma permitida…</option>
+                <option value="Devil">Devil — diablo infernal</option>
+                <option value="Yugoloth">Yugoloth</option>
+              </select>
+              <p class="creator-deity-guidance">Esta elección se guarda junto al conjuro en el borrador. La forma Demon no se ofrece.</p>
+            </label>
+            <button type="button" id="creator-spell-add" class="creator-secondary-button" disabled>AGREGAR CONJURO</button>
+            <input type="hidden" id="creator-selected-spells" name="selectedSpells" value="[]">
+            <p id="creator-spell-status" class="creator-deity-details" role="status" aria-live="polite">Elegí una clase para explorar sus conjuros permitidos.</p>
+            <div id="creator-selected-spells-list" class="creator-selected-options" aria-live="polite"></div>
+          </section>
+
+
+          <section id="creator-divine-section" data-creator-wizard-step="2" class="creator-divine-section creator-field-wide" hidden aria-labelledby="creator-divine-title">
+            <div class="creator-divine-heading">
+              <span class="creator-divine-kicker">PANTEÓN DEL CODEX DIVINITATUM</span>
+              <h2 id="creator-divine-title">¿A qué divinidad o potencia seguís?</h2>
+              <p>Elegí según la fe, el ideal o la tradición de tu personaje. Estas opciones proceden del Codex Divinitatum; cada una tiene su propio ámbito, dogma y relación con el mundo.</p>
+            </div>
+            <label class="creator-field" for="creator-deity">
+              <span>DIVINIDAD / POTENCIA VENERADA</span>
+              <select id="creator-deity" name="deity">
+                <option value="">Elegí una opción del panteón…</option>
+              </select>
+            </label>
+            <p id="creator-deity-details" class="creator-deity-details" aria-live="polite">Al elegir una opción, vas a ver sus ámbitos y una síntesis de su tradición.</p>
+            <p id="creator-deity-guidance" class="creator-deity-guidance">Para clérigos, elegir una divinidad es parte central del concepto. Para paladines, esta elección es opcional: también pueden definir su camino a partir de un juramento.</p>
+          </section>
+
+          <p id="creator-background-stage-status" data-creator-wizard-step="3" class="creator-wizard-stage-note" role="status" aria-live="polite">No se pudieron cargar las opciones aprobadas de trasfondo. No se mostrarán opciones genéricas.</p>
+          <label id="creator-background-field" data-creator-wizard-step="3" class="creator-field" for="creator-background" hidden>
+            <span>TRASFONDO</span>
+            <select id="creator-background" name="background">
+              <option value="">Sin opciones aprobadas en el canon de campaña</option>
+            </select>
+          </label>
+
+          <section id="creator-background-skills-section" data-creator-wizard-step="3" class="creator-divine-section creator-field-wide" aria-labelledby="creator-background-skills-title">
+            <div class="creator-divine-heading">
+              <span class="creator-divine-kicker">CANON DE CAMPAÑA</span>
+              <h2 id="creator-background-skills-title">HABILIDADES DEL TRASFONDO</h2>
+              <p>Al elegir un trasfondo, se muestran las habilidades que concede y las opciones que podés seleccionar. Cuando el trasfondo permite elegir habilidades, marcá la cantidad indicada.</p>
+            </div>
+            <ul id="creator-background-skills-list" class="creator-deity-details" aria-live="polite">
+              <li>Elegí un trasfondo para consultar y seleccionar sus habilidades.</li>
+            </ul>
+            <input type="hidden" id="creator-selected-background-skills" name="selectedBackgroundSkills" value="[]">
+            <p id="creator-background-skills-status" class="creator-deity-guidance" role="status" aria-live="polite">Las elecciones se guardan en el borrador.</p>
+          </section>
+          <section id="creator-background-languages-section" data-creator-wizard-step="3" class="creator-divine-section creator-field-wide" aria-labelledby="creator-background-languages-title" hidden>
+            <h2 id="creator-background-languages-title">IDIOMAS DEL TRASFONDO</h2>
+            <ul id="creator-background-languages-list" class="creator-deity-details" aria-live="polite">
+              <li>Elegí un trasfondo para consultar sus idiomas.</li>
+            </ul>
+            <input type="hidden" id="creator-selected-background-languages" name="selectedBackgroundLanguages" value="{}">
+            <p id="creator-background-languages-status" class="creator-deity-guidance" role="status" aria-live="polite">Las elecciones se guardan en el borrador.</p>
+          </section>
+          <section id="creator-background-tools-section" data-creator-wizard-step="3" class="creator-divine-section creator-field-wide" aria-labelledby="creator-background-tools-title" hidden>
+            <h2 id="creator-background-tools-title">HERRAMIENTAS DEL TRASFONDO</h2>
+            <ul id="creator-background-tools-list" class="creator-deity-details" aria-live="polite">
+              <li>Elegí un trasfondo para consultar sus competencias con herramientas.</li>
+            </ul>
+            <input type="hidden" id="creator-selected-background-tools" name="selectedBackgroundTools" value="{}">
+            <p id="creator-background-tools-status" class="creator-deity-guidance" role="status" aria-live="polite">Las elecciones se guardan en el borrador.</p>
+          </section>
+          <section id="creator-background-equipment-section" data-creator-wizard-step="3" class="creator-divine-section creator-field-wide" aria-labelledby="creator-background-equipment-title" hidden>
+            <h2 id="creator-background-equipment-title">EQUIPO INICIAL DEL TRASFONDO</h2>
+            <ul id="creator-background-equipment-list" class="creator-deity-details" aria-live="polite">
+              <li>Elegí un trasfondo para consultar su equipo inicial.</li>
+            </ul>
+            <input type="hidden" id="creator-selected-background-equipment" name="selectedBackgroundEquipment" value="{}">
+            <p id="creator-background-equipment-status" class="creator-deity-guidance" role="status" aria-live="polite">Las elecciones se guardan en el borrador.</p>
+          </section>
+
+          <section id="creator-zodiac-section" data-creator-wizard-step="4" class="creator-divine-section creator-field-wide" aria-labelledby="creator-zodiac-title">
+            <div class="creator-divine-heading">
+              <span class="creator-divine-kicker">MARCA ZODIACAL // NUEVE HIJOS DE LA LUNA</span>
+              <h2 id="creator-zodiac-title">ELEGÍ TU MARCA ZODIACAL</h2>
+              <p>Elegí una de las nueve marcas. El don correspondiente y sus decisiones mecánicas se registran con el personaje. Cada truco concedido tiene su propia característica de lanzamiento fija.</p>
+            </div>
+            <label class="creator-field creator-field-wide" for="creator-zodiac-mark">
+              <span>MARCA ZODIACAL</span>
+              <select id="creator-zodiac-mark" name="zodiacalMark" disabled>
+                <option value="">Cargando las nueve marcas canónicas…</option>
+              </select>
+            </label>
+            <p id="creator-zodiac-details" class="creator-deity-details" role="status" aria-live="polite">Cargando las marcas zodiacales canónicas…</p>
+            <div id="creator-zodiac-choice-fields" class="creator-zodiac-choice-fields"></div>
+            <p class="creator-deity-guidance">El Cenit Solar, el Nadir de las Sombras y el Plenilunio son marcas cósmicas excepcionales con condiciones de nacimiento propias; no se incluyen como elecciones libres en esta lista zodiacal.</p>
+          </section>
+
+          <section id="creator-cosmic-mark-section" data-creator-wizard-step="4" class="creator-divine-section creator-field-wide" aria-labelledby="creator-cosmic-mark-title">
+            <div class="creator-divine-heading">
+              <span class="creator-divine-kicker">MARCAS CÓSMICAS EXCEPCIONALES // PRIMORDIALES</span>
+              <h2 id="creator-cosmic-mark-title">CONDICIONES DE NACIMIENTO EXCEPCIONALES</h2>
+              <p>No son marcas de elección libre. Registrá únicamente las condiciones de nacimiento que correspondan a la historia del personaje. Cada truco concedido tiene su propia característica de lanzamiento fija.</p>
+            </div>
+            <div id="creator-cosmic-mark-conditions" class="creator-cosmic-mark-conditions" aria-label="Condiciones de nacimiento para las marcas cósmicas excepcionales"></div>
+            <p id="creator-cosmic-mark-status" class="creator-deity-guidance" role="status" aria-live="polite">Cargando las condiciones cósmicas canónicas…</p>
+            <div id="creator-cosmic-mark-choice-fields" class="creator-cosmic-mark-choice-fields"></div>
+          </section>
+
+          <label class="creator-field" for="creator-level" data-creator-wizard-step="5">
+            <span>NIVEL INICIAL</span>
+            <input id="creator-level" name="level" type="number" min="1" max="20" step="1" value="1" required>
+          </label>
+
+          <section id="creator-class-features-section" data-creator-wizard-step="5" class="creator-divine-section creator-field-wide" aria-labelledby="creator-class-features-title">
+            <div class="creator-divine-heading">
+              <span class="creator-divine-kicker">PROGRESIÓN LEGACY/2014</span>
+              <h2 id="creator-class-features-title">RASGOS DE CLASE HASTA ESTE NIVEL</h2>
+              <p>La lista se actualiza automáticamente según la clase y el nivel elegidos. Las elecciones opcionales y los rasgos de subclase se muestran en pasos separados.</p>
+            </div>
+            <ul id="creator-class-features-list" class="creator-deity-details" aria-live="polite">
+              <li>Elegí una clase para consultar sus rasgos.</li>
+            </ul>
+            <p id="creator-class-features-status" class="creator-deity-guidance" role="status" aria-live="polite">Los rasgos se actualizan al cambiar de clase o nivel.</p>
+          </section>
+
+          <section id="creator-subclass-features-section" data-creator-wizard-step="5" class="creator-divine-section creator-field-wide" aria-labelledby="creator-subclass-features-title">
+            <div class="creator-divine-heading">
+              <span class="creator-divine-kicker">PROGRESIÓN LEGACY/2014</span>
+              <h2 id="creator-subclass-features-title">RASGOS DE SUBCLASE HASTA ESTE NIVEL</h2>
+              <p>Al elegir una subclase, acá aparecen sus rasgos correspondientes al nivel actual. Solo se muestran los registros del catálogo permitido para esa clase y subclase.</p>
+            </div>
+            <ul id="creator-subclass-features-list" class="creator-deity-details" aria-live="polite">
+              <li>Elegí una clase y una subclase para consultar sus rasgos.</li>
+            </ul>
+            <p id="creator-subclass-features-status" class="creator-deity-guidance" role="status" aria-live="polite">La lista se actualiza al cambiar de clase, subclase o nivel.</p>
+          </section>
+
+          <label class="creator-field creator-field-wide" for="creator-concept" data-creator-wizard-step="5">
+            <span>CONCEPTO / NOTAS</span>
+            <textarea
+              id="creator-concept"
+              name="concept"
+              rows="4"
+              maxlength="1200"
+              placeholder="Una promesa, una deuda, una pregunta sin resolver…"
+            ></textarea>
+          </label>
+
+          <section id="creator-origin-section" data-creator-wizard-step="5" class="creator-divine-section creator-field-wide creator-origin-section" aria-labelledby="creator-origin-title">
+            <div class="creator-divine-heading">
+              <span class="creator-divine-kicker">APPENDIX // ORIGEN IMPERIAL</span>
+              <h2 id="creator-origin-title">¿De qué ciudad del Imperio Gris viene tu personaje?</h2>
+              <p>Para esta mini campaña, la procedencia se limita a las diez ciudades del Imperio Gris. La información, los avisos cartográficos y las crónicas proceden del registro canónico de ciudades del Appendix.</p>
+            </div>
+            <label class="creator-field" for="creator-origin-region">
+              <span>CIUDAD DE ORIGEN</span>
+              <select id="creator-origin-region" name="originRegion" disabled>
+                <option value="">Cargando las diez ciudades del Imperio Gris…</option>
+              </select>
+            </label>
+            <div id="creator-origin-details" class="creator-origin-details" role="status" aria-live="polite">
+              <p class="creator-origin-empty">Cargando las diez ciudades del Appendix…</p>
+            </div>
+            <p class="creator-deity-guidance">Para Appendix solo se ofrecen ciudades del Imperio Gris. La ciudad de origen se elige por separado de la raza, la clase y las demás opciones del personaje.</p>
+            <label class="creator-field creator-field-wide" for="creator-origin-story">
+              <span>HISTORIA DE ORIGEN (OPCIONAL)</span>
+              <textarea id="creator-origin-story" name="originStory" rows="4" maxlength="2000" placeholder="¿Qué vivió tu personaje antes de comenzar esta aventura?"></textarea>
+            </label>
+            <button type="button" id="creator-origin-story-draft" class="creator-secondary-button">PROPONER HISTORIA DESDE MIS ELECCIONES</button>
+            <p id="creator-origin-story-status" class="creator-deity-guidance" role="status" aria-live="polite">La propuesta usará los datos que elijas y separará el resumen oficial del Atlas del texto creativo.</p>
+            <p class="creator-deity-guidance">Este relato pertenece a tu personaje. No agrega ni modifica hechos canónicos del Atlas.</p>
+          </section>
+
+          </fieldset>
+
+          <p class="creator-preview-note creator-field-wide">«Exportar actor base» crea un Actor de Foundry con estas elecciones en la biografía. Todavía no convierte clases, linajes, dotes ni conjuros en elementos mecánicos del sistema; conservá también el JSON del borrador.</p>
+          <div class="creator-form-actions">
+            <button type="submit" id="creator-save-draft" class="creator-primary-button">GUARDAR BORRADOR</button>
+            <button type="button" id="creator-finish-character" class="creator-primary-button">SÍ, TERMINÉ MI PERSONAJE</button>
+            <button type="button" id="creator-export-draft" class="creator-secondary-button" disabled>EXPORTAR JSON</button>
+            <button type="button" id="creator-export-foundry-actor" class="creator-secondary-button" disabled>EXPORTAR ACTOR BASE</button>
+          </div>
+          <p id="creator-draft-status" class="creator-draft-status" role="status" aria-live="polite">
+            «Guardar borrador» conserva una copia en este navegador.
+          </p>
+          <p id="creator-sheets-sync-status" class="creator-draft-status" role="status" aria-live="polite" data-state="pending">
+            Google Sheets pendiente: falta configurar la URL del Web App de Creator Personarum.
+          </p>
+        </form>
+
+        <aside class="creator-preview-panel" aria-labelledby="creator-preview-title">
+          <p class="creator-eyebrow">VISTA PREVIA</p>
+          <h2 id="creator-preview-title">FICHA EN CONSTRUCCIÓN</h2>
+          <div class="creator-preview-monogram" id="creator-preview-monogram" aria-hidden="true">?</div>
+          <dl class="creator-preview-list">
+            <div><dt>NOMBRE</dt><dd id="creator-preview-name">Sin definir</dd></div>
+            <div><dt>LINAJE</dt><dd id="creator-preview-lineage">Sin definir</dd></div>
+            <div id="creator-preview-dragonborn-row" hidden><dt>ASCENDENCIA DRACÓNICA</dt><dd id="creator-preview-dragonborn">A definir</dd></div>
+            <div id="creator-preview-lineage-abilities-row" hidden><dt>INCREMENTOS DE CARACTERÍSTICAS</dt><dd id="creator-preview-lineage-abilities">A definir</dd></div>
+            <div id="creator-preview-ability-scores-row" hidden><dt id="creator-preview-ability-scores-label">ATRIBUTOS BASE</dt><dd id="creator-preview-ability-scores">A definir</dd></div>
+            <div><dt>CLASE</dt><dd id="creator-preview-class">Sin definir</dd></div>
+            <div id="creator-preview-subclass-row" hidden><dt>SUBCLASE</dt><dd id="creator-preview-subclass">A definir</dd></div>
+            <div id="creator-preview-feat-row" hidden><dt>DOTE</dt><dd id="creator-preview-feat">A definir</dd></div>
+            <div id="creator-preview-spells-row" hidden><dt>CONJUROS</dt><dd id="creator-preview-spells">A definir</dd></div>
+            <div id="creator-preview-chain-familiar-row" hidden><dt>FAMILIAR</dt><dd id="creator-preview-chain-familiar">A definir</dd></div>
+            <div id="creator-preview-deity-row" hidden><dt>FE / IDEAL</dt><dd id="creator-preview-deity">A definir</dd></div>
+            <div id="creator-preview-zodiac-row" hidden><dt>MARCA ZODIACAL</dt><dd id="creator-preview-zodiac">A definir</dd></div>
+            <div id="creator-preview-cosmic-row" hidden><dt>MARCA(S) CÓSMICA(S)</dt><dd id="creator-preview-cosmic">A definir</dd></div>
+            <div id="creator-preview-origin-row" hidden><dt>PROCEDENCIA</dt><dd id="creator-preview-origin">A definir</dd></div>
+            <div id="creator-preview-origin-story-row" hidden><dt>HISTORIA DE ORIGEN</dt><dd id="creator-preview-origin-story">A definir</dd></div>
+            <div><dt>NIVEL</dt><dd id="creator-preview-level">1</dd></div>
+            <div><dt>TRASFONDO</dt><dd id="creator-preview-background">A definir</dd></div>
+            <div id="creator-preview-skills-row" hidden><dt id="creator-preview-skills-label">HABILIDADES ELEGIDAS</dt><dd id="creator-preview-skills">A definir</dd></div>
+          </dl>
+          <p class="creator-preview-note">
+            Esta etapa registra la identidad inicial y las tiradas asignadas a características. La aplicación de incrementos raciales, competencias, equipo, hechizos y la integración mecánica completa con Foundry quedan para fases posteriores.
+          </p>
+        </aside>
+      </div>
+      </section>
+
+      <footer class="creator-workspace-footer">
+        <span>CREATOR PERSONARUM</span>
+        <span>EL RESTO DE LA HISTORIA TODAVÍA NO ESTÁ ESCRITO.</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="creator-personarum-i18n.js?v=20261030-3"></script>
+  <script src="creator-personarum-atlas.js?v=20261101-1"></script>
+  <script src="creator-personarum-mapa.js?v=20261101-1"></script>
+  <script src="creator-personarum.js?v=20261101-2"></script>
+  <script src="creator-personarum-catalog.js?v=20261030-19"></script>
+  <script src="creator-personarum-sheets-config.js?v=20261029-2"></script>
+  <script src="creator-personarum-sheets.js?v=20261029-1"></script>
+</body>
+</html>

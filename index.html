@@ -2,7 +2,8 @@
 <meta name=viewport content="width=device-width,initial-scale=1"><title>El Foundry de la Banda</title>
 <link rel=canonical href="https://portfolios.tail14416e.ts.net:8443/Foundry/"><main><h1>El Foundry de la Banda cambió de dirección</h1>
 <p id="info">La aplicación continúa en el sitio nuevo.</p>
-<a id="next" href="https://portfolios.tail14416e.ts.net:8443/Foundry/">Continuar</a> · <a href="transfer.html">Exportar opciones locales</a></main>
+<a id="next" href="https://portfolios.tail14416e.ts.net:8443/Foundry/">Continuar</a> · <a href="transfer.html">Exportar opciones locales</a><p><a id="local" href="local-index.html">Abrir la versión anterior en este navegador para recuperar pendientes</a></p></main>
+<script src="mobile-session-auth.js"></script>
 <script>
 const dest="https://portfolios.tail14416e.ts.net:8443/Foundry/", note=document.getElementById("info"), link=document.getElementById("next");
 const sensitive=[location.hash.slice(1),location.search.slice(1)].some(v=>[...new URLSearchParams(v).keys()].some(k=>/token|password|credential|secret/i.test(k)));
@@ -13,7 +14,7 @@ if(sensitive){
  note.textContent="Por seguridad no se trasladan claves. Pedí un enlace nuevo al organizador.";
 }else{
  link.href=dest+location.search+location.hash;
- if(local)note.textContent="Las partidas, asignaciones y cambios pendientes quedan en este navegador. Antes de seguir, exportá las opciones del creador que quieras conservar.";
+ if(local)note.textContent="Las partidas, asignaciones y cambios pendientes quedan en este navegador. Podés seguir en la versión anterior o exportar las opciones del creador. Al continuar al sitio nuevo no se trasladan las claves ni los textos.";
  else location.replace(link.href);
 }
 </script></html>
