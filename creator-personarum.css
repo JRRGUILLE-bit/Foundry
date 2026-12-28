@@ -1,0 +1,1776 @@
+/* Entry point on the existing Foundry companion homepage. */
+.creator-entry-strip {
+  position: relative;
+  z-index: 2;
+  width: auto;
+  margin: 0 1rem 1.2rem;
+}
+
+.creator-personarum-entry {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  min-height: 4.2rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(255, 209, 92, 0.62);
+  background: linear-gradient(110deg, rgba(23, 17, 9, 0.97), rgba(5, 13, 7, 0.97));
+  color: #ffe494;
+  text-decoration: none;
+  box-shadow: 5px 5px 0 #000;
+  transition: border-color 160ms ease, transform 160ms ease, background 160ms ease;
+}
+
+.creator-personarum-entry:hover,
+.creator-personarum-entry:focus-visible {
+  border-color: #ffe494;
+  background: linear-gradient(110deg, rgba(43, 29, 12, 0.98), rgba(5, 18, 9, 0.98));
+  transform: translateY(-2px);
+  outline: 2px solid #ffe494;
+  outline-offset: 3px;
+}
+
+.creator-entry-mark {
+  display: grid;
+  place-items: center;
+  width: 2.45rem;
+  height: 2.45rem;
+  flex: 0 0 auto;
+  border: 1px solid #b38d4b;
+  color: #ffe494;
+  font-size: 1.75rem;
+}
+
+.creator-entry-copy {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.creator-entry-copy strong {
+  color: #ffe494;
+  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.creator-entry-copy small {
+  color: #b5a888;
+  font-size: clamp(0.95rem, 1.25vw, 1.12rem);
+  letter-spacing: 0.08em;
+}
+
+.creator-entry-action {
+  margin-left: auto;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #95723d;
+  color: #ffe494;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  white-space: nowrap;
+}
+
+.creator-personarum-page,
+.creator-personarum-page * {
+  box-sizing: border-box;
+}
+
+.creator-personarum-page {
+  min-height: 100svh;
+  margin: 0;
+  overflow-x: hidden;
+  background: #080705;
+  color: #f6ecd6;
+  font-family: "VT323", "Courier New", monospace;
+  text-rendering: optimizeLegibility;
+}
+
+.creator-personarum-page button,
+.creator-personarum-page input,
+.creator-personarum-page select,
+.creator-personarum-page textarea {
+  font: inherit;
+}
+
+.creator-personarum-page button,
+.creator-personarum-page a,
+.creator-personarum-page input,
+.creator-personarum-page select,
+.creator-personarum-page textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.creator-personarum-page [hidden] {
+  display: none !important;
+}
+
+.creator-stage {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #080705;
+}
+
+.creator-cinematic-video,
+.creator-final-frame,
+.creator-final-frame img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.creator-cinematic-video,
+.creator-final-frame img {
+  object-fit: contain;
+  object-position: center;
+  background: #080705;
+}
+
+.creator-final-frame {
+  overflow: hidden;
+}
+
+.creator-vignette {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.16), transparent 20%, transparent 43%, rgba(12, 14, 9, 0.12) 61%, rgba(10, 12, 8, 0.76) 100%),
+    radial-gradient(ellipse at center, transparent 38%, rgba(0, 0, 0, 0.22) 100%);
+}
+
+
+.creator-skip-animation {
+  position: absolute;
+  z-index: 5;
+  top: clamp(0.85rem, 2.7vh, 1.75rem);
+  right: clamp(0.85rem, 2.6vw, 2rem);
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgba(227, 196, 130, 0.62);
+  background: rgba(13, 10, 7, 0.83);
+  color: #f3dfb1;
+  cursor: pointer;
+  font-size: clamp(0.9rem, 1.35vw, 1.15rem);
+  letter-spacing: 0.07em;
+}
+
+
+.creator-skip-animation:hover,
+.creator-skip-animation:focus-visible {
+  border-color: #ffe494;
+  outline: 2px solid #ffe494;
+  outline-offset: 3px;
+}
+
+.creator-welcome-panel {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: clamp(2rem, 6.5vh, 5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.9rem, 2vh, 1.5rem);
+  width: min(92vw, 900px);
+  padding: 0;
+  transform: translateX(-50%);
+  border: none;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  text-align: center;
+  animation: creator-panel-in 560ms ease both;
+}
+
+.creator-eyebrow {
+  margin: 0 0 0.5rem;
+  color: #d4b576;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  letter-spacing: 0.18em;
+}
+
+.creator-welcome-panel h1 {
+  margin: 0;
+  color: #eee5d0;
+  font-family: "Cormorant Garamond", "IM Fell English", Georgia, serif;
+  font-size: clamp(2.9rem, 7.3vw, 6.4rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: 0.005em;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.92), 0 0 45px rgba(0, 0, 0, 0.28);
+}
+
+.creator-welcome-player-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: min(100%, 24rem);
+  color: #e5d4ae;
+  text-align: left;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+}
+
+.creator-welcome-player-field input {
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.68rem 0.8rem;
+  border: 1px solid rgba(110, 82, 41, 0.7);
+  border-radius: 2px;
+  background: rgba(255, 252, 241, 0.94);
+  color: #21190e;
+  font: 1.1rem "Cormorant Garamond", Georgia, serif;
+  letter-spacing: normal;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.35);
+}
+
+.creator-welcome-player-field input:focus-visible {
+  border-color: #f1d28d;
+  outline: 2px solid #f1d28d;
+  outline-offset: 2px;
+}
+
+.creator-primary-button,
+.creator-secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3rem;
+  padding: 0.72rem 1.4rem;
+  border: 1px solid #f4d591;
+  background: #c09a56;
+  color: #171006;
+  font-size: clamp(1.2rem, 2.3vw, 1.55rem);
+  letter-spacing: 0.11em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+  transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.creator-primary-button:hover,
+.creator-primary-button:focus-visible {
+  background: #f4d591;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.55);
+  outline: 2px solid #fff1d0;
+  outline-offset: 3px;
+}
+
+.creator-secondary-button {
+  border-color: #766546;
+  background: #21190e;
+  color: #e6d4ae;
+  box-shadow: none;
+}
+
+.creator-secondary-button:hover,
+.creator-secondary-button:focus-visible {
+  border-color: #e2c17f;
+  outline: 2px solid #e2c17f;
+  outline-offset: 3px;
+}
+
+.creator-secondary-button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+
+
+.creator-workspace {
+  min-height: 100svh;
+  padding: clamp(1rem, 3vw, 2.8rem);
+  background:
+    linear-gradient(rgba(221, 189, 126, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(221, 189, 126, 0.025) 1px, transparent 1px),
+    #090806;
+  background-size: 30px 30px;
+  color: #f5ead3;
+}
+
+.creator-workspace-header,
+.creator-workspace-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.5rem;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(199, 161, 90, 0.48);
+  color: #b7a27c;
+  font-size: clamp(0.9rem, 1.4vw, 1.2rem);
+  letter-spacing: 0.1em;
+}
+
+.creator-home-link {
+  color: #f1d28d;
+  text-decoration: none;
+}
+
+.creator-home-link:hover,
+.creator-home-link:focus-visible {
+  color: #fff1d0;
+  text-decoration: underline;
+}
+
+.creator-language-toggle {
+  border: 1px solid var(--cp-rule, #9c875b);
+  border-radius: 2px;
+  padding: 0.48rem 0.85rem;
+  color: var(--cp-ink, #29251b);
+  background: transparent;
+  font: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0.09em;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.creator-language-toggle:hover,
+.creator-language-toggle:focus-visible {
+  color: #f5ecd6;
+  background: #3c4935;
+  border-color: #3c4935;
+}
+
+.creator-language-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.creator-workspace-intro {
+  max-width: 1240px;
+  margin: clamp(2rem, 6vh, 4.3rem) auto 1.8rem;
+}
+
+.creator-workspace-intro h1 {
+  margin: 0;
+  color: #fff1d0;
+  font-size: clamp(2.8rem, 7vw, 5.6rem);
+  font-weight: 400;
+  line-height: 0.85;
+  letter-spacing: 0.04em;
+}
+
+.creator-workspace-intro > p:last-child {
+  max-width: 54rem;
+  margin: 1rem 0 0;
+  color: #c3b69b;
+  font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+  line-height: 1.1;
+}
+
+.creator-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.65fr);
+  gap: clamp(1rem, 2vw, 1.6rem);
+  max-width: 1240px;
+  margin: 0 auto 2rem;
+  align-items: start;
+}
+
+.creator-draft-form,
+.creator-preview-panel {
+  min-width: 0;
+  border: 1px solid rgba(199, 161, 90, 0.58);
+  background: rgba(14, 12, 8, 0.94);
+  box-shadow: 6px 6px 0 #000;
+}
+
+.creator-draft-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: clamp(1rem, 2.6vw, 1.8rem);
+}
+
+.creator-draft-fields {
+  display: contents;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+[data-creator-wizard-inactive="true"] {
+  display: none !important;
+}
+
+.creator-wizard-navigation {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(6rem, auto) minmax(0, 1fr) minmax(6rem, auto);
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(199, 161, 90, 0.35);
+}
+
+.creator-wizard-navigation[hidden] {
+  display: none !important;
+}
+
+.creator-wizard-progress {
+  min-width: 0;
+  text-align: center;
+}
+
+.creator-wizard-progress p {
+  margin: 0.25rem 0;
+  color: #c7a15a;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+.creator-wizard-progress h2 {
+  margin: 0.25rem 0;
+  color: #f1dfb5;
+  font-size: 1.2rem;
+}
+
+.creator-wizard-stage-note {
+  grid-column: 1 / -1;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid #c7a15a;
+  color: #e4d7ba;
+}
+
+.creator-form-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(199, 161, 90, 0.46);
+  color: #d7b66f;
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+}
+
+.creator-field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.creator-field-wide {
+  grid-column: 1 / -1;
+}
+
+.creator-field > span {
+  color: #d7b66f;
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+}
+
+.creator-field input,
+.creator-field select,
+.creator-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.85rem;
+  padding: 0.68rem 0.75rem;
+  border: 1px solid #625033;
+  border-radius: 0;
+  background: #070604;
+  color: #f5ead3;
+  font-size: 1.15rem;
+}
+
+.creator-field textarea {
+  min-height: 7.4rem;
+  resize: vertical;
+}
+
+.creator-field input:focus-visible,
+.creator-field select:focus-visible,
+.creator-field textarea:focus-visible {
+  border-color: #f1d28d;
+  outline: 2px solid #f1d28d;
+  outline-offset: 2px;
+}
+
+.creator-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  grid-column: 1 / -1;
+  margin-top: 0.2rem;
+}
+
+.creator-draft-status {
+  min-height: 1.5rem;
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #c2b292;
+  font-size: 1.1rem;
+  line-height: 1.1;
+}
+
+.creator-draft-status[data-state="saved"] {
+  color: #b8e2a7;
+}
+
+.creator-draft-status[data-state="error"] {
+  color: #ffb0a0;
+}
+
+.creator-preview-panel {
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+}
+
+.creator-preview-panel h2 {
+  margin: 0.25rem 0 1rem;
+  color: #fff1d0;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 400;
+  line-height: 0.95;
+}
+
+.creator-preview-monogram {
+  display: grid;
+  place-items: center;
+  width: 4.8rem;
+  height: 4.8rem;
+  margin: 0 0 1rem;
+  border: 1px solid #b18a48;
+  background: #1b1409;
+  color: #f1d28d;
+  font-size: 3rem;
+}
+
+.creator-preview-list {
+  margin: 0;
+}
+
+.creator-preview-list > div {
+  display: grid;
+  grid-template-columns: minmax(5.7rem, 0.6fr) minmax(0, 1fr);
+  gap: 0.7rem;
+  padding: 0.42rem 0;
+  border-bottom: 1px dotted rgba(199, 161, 90, 0.38);
+}
+
+.creator-preview-list dt {
+  color: #bc9e5e;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+}
+
+.creator-preview-list dd {
+  margin: 0;
+  color: #f5ead3;
+  font-size: 1.12rem;
+  overflow-wrap: anywhere;
+}
+
+.creator-preview-note {
+  margin: 1rem 0 0;
+  color: #b7a98d;
+  font-size: 1.03rem;
+  line-height: 1.12;
+}
+
+.creator-workspace-footer {
+  padding-top: 0.9rem;
+  padding-bottom: 0;
+  border-top: 1px solid rgba(199, 161, 90, 0.48);
+  border-bottom: 0;
+}
+
+@keyframes creator-panel-in {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (max-width: 780px) {
+  .creator-entry-strip {
+    margin: 0 0.65rem 0.9rem;
+  }
+
+  .creator-personarum-entry {
+    gap: 0.65rem;
+    padding: 0.62rem;
+  }
+
+  .creator-entry-action {
+    padding: 0.45rem 0.5rem;
+    font-size: 0.95rem;
+  }
+
+
+  .creator-workspace-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .creator-preview-panel {
+    order: -1;
+  }
+}
+
+@media (max-width: 520px) {
+
+
+
+  .creator-welcome-panel {
+    bottom: 1.6rem;
+    gap: 1rem;
+    padding: 0 0.7rem;
+  }
+
+  .creator-welcome-panel h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+
+  .creator-welcome-copy {
+    margin: 0.65rem auto 0.9rem;
+  }
+
+  .creator-primary-button,
+  .creator-secondary-button {
+    width: 100%;
+    min-height: 2.8rem;
+  }
+
+  .creator-draft-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .creator-field-wide,
+  .creator-form-heading,
+  .creator-form-actions,
+  .creator-draft-status {
+    grid-column: 1;
+  }
+
+  .creator-workspace-footer {
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creator-personarum-entry,
+  .creator-primary-button,
+  .creator-secondary-button,
+  .creator-welcome-panel {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Two distinct entry paths after the cinematic intro/outro. */
+.creator-path-choice,
+.creator-explore-step {
+  width: min(1240px, 100%);
+  margin: clamp(1.8rem, 5vh, 3.6rem) auto;
+}
+
+.creator-path-choice > h1,
+.creator-explore-step > h1 {
+  max-width: 1050px;
+  margin: 0;
+  color: #fff1d0;
+  font-size: clamp(2.45rem, 6.8vw, 5.4rem);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: 0.045em;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.45);
+}
+
+.creator-choice-intro,
+.creator-explore-intro {
+  max-width: 58rem;
+  margin: 1rem 0 1.7rem;
+  color: #c9bda3;
+  font-size: clamp(1.18rem, 2.05vw, 1.55rem);
+  line-height: 1.13;
+}
+
+.creator-path-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.creator-path-card {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.72rem;
+  min-width: 0;
+  min-height: 26rem;
+  padding: clamp(1.15rem, 2.5vw, 2rem);
+  border: 1px solid rgba(199, 161, 90, 0.7);
+  border-radius: 0;
+  background:
+    linear-gradient(145deg, rgba(42, 31, 17, 0.68), rgba(11, 10, 7, 0.97) 56%),
+    #0d0b08;
+  color: #f5ead3;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 7px 7px 0 #000;
+  transition: transform 170ms ease, border-color 170ms ease, background 170ms ease;
+}
+
+.creator-path-card-explore {
+  background:
+    linear-gradient(145deg, rgba(23, 38, 25, 0.7), rgba(11, 10, 7, 0.97) 56%),
+    #0d0b08;
+  border-color: rgba(132, 166, 119, 0.7);
+}
+
+.creator-path-card:hover,
+.creator-path-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: #ffe494;
+  outline: 2px solid #ffe494;
+  outline-offset: 3px;
+}
+
+.creator-path-card:focus-visible {
+  box-shadow: 7px 10px 0 #000;
+}
+
+.creator-path-number {
+  color: #d6b36c;
+  font-size: 1rem;
+  letter-spacing: 0.16em;
+}
+
+.creator-path-card-explore .creator-path-number {
+  color: #b4cf9c;
+}
+
+.creator-path-icon {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 1px solid #967342;
+  color: #f0d18b;
+  font-size: 2.1rem;
+}
+
+.creator-path-card-explore .creator-path-icon {
+  border-color: #77926b;
+  color: #c7dfa9;
+}
+
+.creator-path-title {
+  display: block;
+  color: #fff1d0;
+  font-size: clamp(1.75rem, 3.15vw, 2.55rem);
+  line-height: 0.94;
+  letter-spacing: 0.035em;
+}
+
+.creator-path-subtitle {
+  display: block;
+  color: #e1c68e;
+  font-size: clamp(1.18rem, 2vw, 1.5rem);
+  line-height: 1.03;
+}
+
+.creator-path-card-explore .creator-path-subtitle {
+  color: #c3d7ad;
+}
+
+.creator-path-description {
+  display: block;
+  max-width: 37rem;
+  color: #c0b49a;
+  font-size: clamp(1.08rem, 1.75vw, 1.34rem);
+  line-height: 1.13;
+}
+
+.creator-path-promise {
+  display: block;
+  margin-top: auto;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(199, 161, 90, 0.4);
+  color: #e0c17e;
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  line-height: 1.08;
+}
+
+.creator-path-card-explore .creator-path-promise {
+  border-top-color: rgba(132, 166, 119, 0.4);
+  color: #bdd5a3;
+}
+
+.creator-path-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.75rem 0.85rem;
+  background: #c09a56;
+  color: #171006;
+  font-size: clamp(1.08rem, 1.9vw, 1.42rem);
+  letter-spacing: 0.085em;
+}
+
+.creator-path-card-explore .creator-path-action {
+  background: #a9c58f;
+}
+
+.creator-choice-footnote {
+  margin: 1.2rem 0 0;
+  color: #897e69;
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+}
+
+.creator-back-link {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(199, 161, 90, 0.52);
+  border-radius: 0;
+  background: rgba(13, 10, 6, 0.78);
+  color: #e8cc90;
+  font-size: 1.08rem;
+  letter-spacing: 0.075em;
+  cursor: pointer;
+}
+
+.creator-back-link:hover,
+.creator-back-link:focus-visible {
+  border-color: #ffe494;
+  outline: 2px solid #ffe494;
+  outline-offset: 3px;
+}
+
+.creator-interest-fieldset {
+  min-width: 0;
+  margin: 1.4rem 0 0;
+  padding: clamp(0.8rem, 2vw, 1.35rem);
+  border: 1px solid rgba(199, 161, 90, 0.52);
+}
+
+.creator-interest-fieldset legend {
+  padding: 0 0.6rem;
+  color: #d7b66f;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  letter-spacing: 0.12em;
+}
+
+.creator-interest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.creator-interest-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 0.42rem;
+  min-width: 0;
+  min-height: 9.5rem;
+  padding: 0.85rem;
+  border: 1px solid #514832;
+  background: rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.creator-interest-card:hover {
+  border-color: #bda269;
+}
+
+.creator-interest-card:has(input:checked) {
+  border-color: #e6c77e;
+  background: rgba(111, 83, 34, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(230, 199, 126, 0.18);
+}
+
+.creator-interest-card:has(input:focus-visible) {
+  outline: 2px solid #ffe494;
+  outline-offset: 2px;
+}
+
+.creator-interest-card input {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: #e3c47e;
+}
+
+.creator-interest-icon {
+  color: #d6b36c;
+  font-size: 1.85rem;
+  line-height: 1;
+}
+
+.creator-interest-title {
+  padding-right: 1rem;
+  color: #f2dfb4;
+  font-size: clamp(1.06rem, 1.6vw, 1.25rem);
+  line-height: 1;
+}
+
+.creator-interest-description {
+  color: #a99e86;
+  font-size: 1rem;
+  line-height: 1.08;
+}
+
+.creator-explore-canon-note {
+  max-width: 68rem;
+  margin: 1rem 0;
+  padding-left: 0.8rem;
+  border-left: 2px solid #7d6640;
+  color: #9e927a;
+  font-size: 1.02rem;
+  line-height: 1.12;
+}
+
+.creator-draft-status[data-state="error"] {
+  color: #ffb0a0;
+}
+
+.creator-origin-promise {
+  max-width: 65rem;
+  margin: 0.9rem 0 0.65rem;
+  padding: 0.8rem 0.9rem;
+  border-left: 2px solid #b38d4b;
+  background: rgba(158, 115, 44, 0.09);
+  color: #d7c69f;
+  font-size: clamp(1.04rem, 1.55vw, 1.23rem);
+  line-height: 1.12;
+}
+
+.creator-workspace [tabindex="-1"]:focus {
+  outline: none;
+}
+
+@media (max-width: 900px) {
+  .creator-interest-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .creator-path-card {
+    min-height: 28rem;
+  }
+}
+
+@media (max-width: 650px) {
+  .creator-path-choice,
+  .creator-explore-step {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .creator-path-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .creator-path-card {
+    min-height: 0;
+  }
+
+  .creator-path-promise {
+    margin-top: 0.2rem;
+  }
+
+  .creator-interest-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .creator-interest-card {
+    min-height: 6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creator-path-card,
+  .creator-interest-card {
+    transition: none;
+  }
+}
+
+/* Canonical pantheon selection for divine concepts. */
+.creator-divine-section {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  border: 1px solid rgba(199, 161, 90, 0.7);
+  background: linear-gradient(135deg, rgba(74, 54, 25, 0.25), rgba(8, 7, 5, 0.8));
+}
+.creator-divine-section[hidden] { display: none; }
+.creator-divine-heading h2 {
+  margin: 0.25rem 0 0.6rem;
+  color: #fff1d0;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 400;
+}
+.creator-divine-heading p,
+.creator-deity-details,
+.creator-deity-guidance {
+  margin: 0;
+  color: #c4b79a;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+.creator-divine-kicker {
+  color: #d7b66f;
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+}
+.creator-deity-details {
+  padding: 0.85rem;
+  border-left: 2px solid #b18a48;
+  background: rgba(0, 0, 0, 0.35);
+  color: #f0dfb7;
+}
+.creator-deity-guidance { color: #a99d84; }
+
+
+
+/* New campaign art direction: illuminated manuscript / parchment.
+   Deliberately scoped to Creator Personarum; the existing Foundry roster,
+   character sheets and homepage entry strip retain their current design. */
+.creator-personarum-page {
+  --cp-paper: #eee3c7;
+  --cp-paper-light: #f5edd9;
+  --cp-paper-shadow: #d5c39d;
+  --cp-ink: #30281d;
+  --cp-ink-soft: #5d503c;
+  --cp-green: #394b36;
+  --cp-green-dark: #293729;
+  --cp-gold: #8b6b35;
+  --cp-rule: rgba(92, 68, 34, 0.48);
+  background: #17140e;
+  color: var(--cp-ink);
+  font-family: "Cormorant Garamond", "IM Fell English", Georgia, serif;
+  font-size: 18px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.creator-personarum-page button,
+.creator-personarum-page input,
+.creator-personarum-page select,
+.creator-personarum-page textarea {
+  font-family: "Cormorant Garamond", "IM Fell English", Georgia, serif;
+}
+
+.creator-personarum-page .creator-stage {
+  background: #17140e;
+}
+.creator-personarum-page .creator-skip-animation {
+  border-color: rgba(221, 197, 147, 0.58);
+  border-radius: 2px;
+  background: rgba(28, 24, 17, 0.74);
+  color: #f0e2c1;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  box-shadow: 0 3px 16px rgba(0, 0, 0, 0.2);
+}
+
+.creator-personarum-page .creator-welcome-panel {
+  border: none;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.creator-personarum-page .creator-eyebrow {
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.creator-personarum-page .creator-welcome-panel h1 {
+  font-family: "Cormorant Garamond", "IM Fell English", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  line-height: 0.96;
+}
+
+.creator-personarum-page .creator-welcome-copy {
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  line-height: 1.2;
+}
+
+.creator-personarum-page .creator-primary-button,
+.creator-personarum-page .creator-secondary-button {
+  border: 1px solid rgba(202, 192, 155, 0.7);
+  border-radius: 3px;
+  background: rgba(31, 37, 25, 0.82);
+  color: #e9dfc8;
+  font-family: "Cormorant Garamond", "IM Fell English", Georgia, serif;
+  font-size: clamp(1.2rem, 1.9vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  box-shadow: 0 5px 24px rgba(0, 0, 0, 0.24);
+  transition: background 180ms ease, transform 180ms ease, border-color 180ms ease;
+}
+
+.creator-personarum-page .creator-primary-button:hover,
+.creator-personarum-page .creator-primary-button:focus-visible {
+  background: rgba(55, 64, 40, 0.96);
+  border-color: rgba(218, 208, 173, 0.92);
+  color: #fff3d8;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.32);
+}
+
+.creator-personarum-page .creator-secondary-button {
+  border-color: #a99a7b;
+  background: #e4d8b9;
+  color: #3c3427;
+  box-shadow: none;
+}
+
+.creator-personarum-page .creator-workspace {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(255, 250, 230, 0.62), transparent 38%),
+    radial-gradient(ellipse at 90% 88%, rgba(150, 117, 65, 0.12), transparent 42%),
+    repeating-linear-gradient(0deg, rgba(90, 66, 34, 0.025) 0, rgba(90, 66, 34, 0.025) 1px, transparent 1px, transparent 5px),
+    var(--cp-paper);
+  color: var(--cp-ink);
+}
+
+.creator-personarum-page .creator-workspace-header,
+.creator-personarum-page .creator-workspace-footer {
+  border-color: var(--cp-rule);
+  color: var(--cp-ink-soft);
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 0.92rem;
+  letter-spacing: 0.055em;
+}
+
+.creator-personarum-page .creator-home-link {
+  color: var(--cp-green);
+}
+
+.creator-personarum-page .creator-home-link:hover,
+.creator-personarum-page .creator-home-link:focus-visible {
+  color: #1e2b1d;
+}
+
+.creator-personarum-page .creator-workspace-intro h1,
+.creator-personarum-page .creator-path-choice > h1,
+.creator-personarum-page .creator-explore-step > h1 {
+  color: var(--cp-ink);
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: clamp(2.25rem, 5.7vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0.012em;
+  text-shadow: none;
+}
+
+.creator-personarum-page .creator-eyebrow {
+  color: #75572a;
+  font-size: 0.95rem;
+  letter-spacing: 0.13em;
+}
+
+.creator-personarum-page .creator-workspace-intro > p:last-child,
+.creator-personarum-page .creator-choice-intro,
+.creator-personarum-page .creator-explore-intro {
+  color: #544832;
+  font-size: clamp(1.15rem, 1.8vw, 1.42rem);
+  line-height: 1.32;
+}
+
+.creator-personarum-page .creator-path-cards {
+  gap: clamp(1rem, 2vw, 1.55rem);
+}
+
+.creator-personarum-page .creator-path-card {
+  min-height: 25rem;
+  padding: clamp(1.2rem, 2.4vw, 2rem);
+  gap: 0.72rem;
+  border: 1px solid rgba(110, 82, 41, 0.58);
+  border-radius: 2px;
+  background:
+    linear-gradient(135deg, rgba(255, 252, 240, 0.8), rgba(232, 218, 185, 0.96)),
+    var(--cp-paper-light);
+  color: var(--cp-ink);
+  box-shadow: 0 5px 16px rgba(62, 47, 25, 0.12);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.creator-personarum-page .creator-path-card-explore {
+  border-color: rgba(57, 75, 54, 0.56);
+  background:
+    linear-gradient(135deg, rgba(247, 246, 224, 0.88), rgba(220, 226, 199, 0.94)),
+    #e0e2c9;
+}
+
+.creator-personarum-page .creator-path-card:hover,
+.creator-personarum-page .creator-path-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--cp-gold);
+  outline: 2px solid rgba(139, 107, 53, 0.42);
+  outline-offset: 2px;
+  box-shadow: 0 9px 22px rgba(62, 47, 25, 0.16);
+}
+
+.creator-personarum-page .creator-path-number,
+.creator-personarum-page .creator-form-heading,
+.creator-personarum-page .creator-field > span,
+.creator-personarum-page .creator-interest-fieldset legend,
+.creator-personarum-page .creator-divine-kicker {
+  color: #75572a;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+
+.creator-personarum-page .creator-path-card-explore .creator-path-number {
+  color: var(--cp-green);
+}
+
+.creator-personarum-page .creator-path-icon {
+  border: 0;
+  color: #87672f;
+  font-size: 2rem;
+}
+
+.creator-personarum-page .creator-path-card-explore .creator-path-icon {
+  color: var(--cp-green);
+}
+
+.creator-personarum-page .creator-path-title {
+  color: #30281d;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: clamp(1.65rem, 2.9vw, 2.3rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.012em;
+}
+
+.creator-personarum-page .creator-path-subtitle {
+  color: #67502c;
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+
+.creator-personarum-page .creator-path-card-explore .creator-path-subtitle {
+  color: var(--cp-green);
+}
+
+.creator-personarum-page .creator-path-description {
+  color: #554a36;
+  font-size: 1.12rem;
+  line-height: 1.32;
+}
+
+.creator-personarum-page .creator-path-promise {
+  border-top-color: var(--cp-rule);
+  color: #6e5126;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.creator-personarum-page .creator-path-card-explore .creator-path-promise {
+  border-top-color: rgba(57, 75, 54, 0.32);
+  color: var(--cp-green);
+}
+
+.creator-personarum-page .creator-path-action {
+  border-radius: 2px;
+  background: var(--cp-green);
+  color: #f6eedb;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.creator-personarum-page .creator-path-card-explore .creator-path-action {
+  background: #596b4e;
+  color: #fff8e7;
+}
+
+.creator-personarum-page .creator-choice-footnote {
+  color: #6a5a40;
+  font-size: 1.08rem;
+}
+
+.creator-personarum-page .creator-back-link {
+  border: 1px solid rgba(110, 82, 41, 0.45);
+  border-radius: 2px;
+  background: rgba(248, 241, 220, 0.7);
+  color: var(--cp-green);
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 0.92rem;
+  letter-spacing: 0.055em;
+}
+
+.creator-personarum-page .creator-back-link:hover,
+.creator-personarum-page .creator-back-link:focus-visible {
+  border-color: var(--cp-gold);
+  outline-color: rgba(139, 107, 53, 0.4);
+}
+
+.creator-personarum-page .creator-interest-fieldset {
+  border-color: var(--cp-rule);
+  background: rgba(250, 246, 231, 0.4);
+}
+
+.creator-personarum-page .creator-interest-card {
+  border-color: rgba(110, 82, 41, 0.38);
+  border-radius: 2px;
+  background: rgba(255, 252, 240, 0.64);
+  box-shadow: none;
+}
+
+.creator-personarum-page .creator-interest-card:hover {
+  border-color: var(--cp-gold);
+}
+
+.creator-personarum-page .creator-interest-card:has(input:checked) {
+  border-color: var(--cp-green);
+  background: rgba(110, 132, 87, 0.13);
+  box-shadow: inset 0 0 0 1px rgba(57, 75, 54, 0.13);
+}
+
+.creator-personarum-page .creator-interest-card input {
+  accent-color: var(--cp-green);
+}
+
+.creator-personarum-page .creator-interest-icon {
+  color: #81632e;
+}
+
+.creator-personarum-page .creator-interest-title {
+  color: var(--cp-ink);
+  font-size: 1.12rem;
+  line-height: 1.15;
+}
+
+.creator-personarum-page .creator-interest-description {
+  color: #65583f;
+  font-size: 1.02rem;
+  line-height: 1.24;
+}
+
+.creator-personarum-page .creator-explore-canon-note {
+  border-left-color: var(--cp-green);
+  color: #62563f;
+  font-size: 1.02rem;
+  line-height: 1.28;
+}
+
+.creator-personarum-page .creator-origin-promise {
+  border-left-color: var(--cp-gold);
+  background: rgba(166, 130, 67, 0.1);
+  color: #54452e;
+  font-size: 1.12rem;
+  line-height: 1.28;
+}
+
+.creator-personarum-page .creator-draft-form,
+.creator-personarum-page .creator-preview-panel {
+  border: 1px solid rgba(110, 82, 41, 0.52);
+  border-radius: 2px;
+  background:
+    linear-gradient(135deg, rgba(255, 252, 240, 0.85), rgba(232, 219, 189, 0.92)),
+    var(--cp-paper-light);
+  box-shadow: 0 5px 16px rgba(62, 47, 25, 0.12);
+}
+
+.creator-personarum-page .creator-form-heading {
+  border-bottom-color: var(--cp-rule);
+}
+
+.creator-personarum-page .creator-field input,
+.creator-personarum-page .creator-field select,
+.creator-personarum-page .creator-field textarea {
+  border: 1px solid rgba(110, 82, 41, 0.55);
+  border-radius: 2px;
+  background: rgba(255, 252, 241, 0.8);
+  color: var(--cp-ink);
+  font-size: 1.12rem;
+}
+
+.creator-personarum-page .creator-field input::placeholder,
+.creator-personarum-page .creator-field textarea::placeholder {
+  color: #81745d;
+}
+
+.creator-personarum-page .creator-field input:focus-visible,
+.creator-personarum-page .creator-field select:focus-visible,
+.creator-personarum-page .creator-field textarea:focus-visible {
+  border-color: var(--cp-green);
+  outline-color: rgba(57, 75, 54, 0.45);
+}
+
+.creator-personarum-page .creator-draft-status {
+  color: #65583f;
+  font-size: 1.05rem;
+  line-height: 1.28;
+}
+
+.creator-personarum-page .creator-draft-status[data-state="saved"] {
+  color: #315b35;
+}
+
+.creator-personarum-page .creator-draft-status[data-state="error"] {
+  color: #8d3028;
+}
+
+.creator-personarum-page .creator-preview-panel h2 {
+  color: var(--cp-ink);
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: clamp(1.7rem, 2.8vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.creator-personarum-page .creator-preview-monogram {
+  border: 1px solid rgba(110, 82, 41, 0.56);
+  border-radius: 50%;
+  background: #e2d1a8;
+  color: var(--cp-green);
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: 2.6rem;
+}
+
+.creator-personarum-page .creator-preview-list > div {
+  border-bottom: 1px solid rgba(110, 82, 41, 0.22);
+}
+
+.creator-personarum-page .creator-preview-list dt {
+  color: #75572a;
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+
+.creator-personarum-page .creator-preview-list dd {
+  color: var(--cp-ink);
+  font-size: 1.12rem;
+}
+
+.creator-personarum-page .creator-preview-note {
+  color: #65583f;
+  font-size: 1rem;
+  line-height: 1.28;
+}
+
+.creator-personarum-page .creator-divine-section {
+  border-color: rgba(110, 82, 41, 0.54);
+  border-radius: 2px;
+  background: rgba(226, 211, 171, 0.4);
+}
+
+.creator-personarum-page .creator-divine-heading h2 {
+  color: var(--cp-ink);
+  font-family: "Oswald", "Arial Narrow", sans-serif;
+  font-size: 1.65rem;
+  font-weight: 400;
+}
+
+.creator-personarum-page .creator-divine-heading p,
+.creator-personarum-page .creator-deity-guidance {
+  color: #65583f;
+  font-size: 1.08rem;
+  line-height: 1.32;
+}
+
+.creator-personarum-page .creator-deity-details {
+  border-left-color: var(--cp-gold);
+  background: rgba(255, 252, 240, 0.7);
+  color: #423723;
+  font-size: 1.08rem;
+  line-height: 1.32;
+}
+
+.creator-personarum-page .creator-workspace [tabindex="-1"]:focus {
+  outline: none;
+}
+
+@media (max-width: 650px) {
+  .creator-personarum-page .creator-path-card {
+    min-height: 0;
+  }
+
+  .creator-personarum-page .creator-workspace {
+    padding: 1rem 0.85rem;
+  }
+
+  .creator-personarum-page .creator-workspace-intro h1,
+  .creator-personarum-page .creator-path-choice > h1,
+  .creator-personarum-page .creator-explore-step > h1 {
+    font-size: clamp(2.15rem, 9vw, 3.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creator-personarum-page .creator-path-card,
+  .creator-personarum-page .creator-primary-button,
+  .creator-personarum-page .creator-secondary-button {
+    transition: none;
+  }
+}
+
+
+/* Zodiacal mark choice controls, scoped to Creator Personarum. */
+.creator-personarum-page .creator-zodiac-choice-fields {
+  display: grid;
+  gap: 0.8rem;
+  min-width: 0;
+}
+.creator-personarum-page .creator-zodiac-choice-fields .creator-field {
+  min-width: 0;
+}
+.creator-personarum-page #creator-zodiac-details {
+  white-space: normal;
+}
+
+
+/* Exceptional cosmic marks are birth-condition based, not free zodiac choices. */
+.creator-personarum-page .creator-cosmic-mark-conditions,
+.creator-personarum-page .creator-cosmic-mark-choice-fields {
+  display: grid;
+  gap: 0.8rem;
+  min-width: 0;
+}
+.creator-personarum-page .creator-cosmic-condition {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.7rem;
+  padding: 0.85rem;
+  border: 1px solid rgba(110, 82, 41, 0.38);
+  background: rgba(255, 252, 240, 0.58);
+  color: var(--cp-ink);
+  cursor: pointer;
+}
+.creator-personarum-page .creator-cosmic-condition input {
+  margin-top: 0.28rem;
+  accent-color: var(--cp-green);
+}
+.creator-personarum-page .creator-cosmic-condition-copy {
+  display: grid;
+  gap: 0.3rem;
+  line-height: 1.28;
+}
+.creator-personarum-page .creator-cosmic-condition-copy strong {
+  color: var(--cp-green);
+  font-size: 1.15rem;
+}
+.creator-personarum-page .creator-cosmic-condition-copy span {
+  color: #65583f;
+  font-size: 1.02rem;
+}
+.creator-personarum-page .creator-cosmic-mark-detail {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1rem;
+  border-left: 3px solid var(--cp-gold);
+  background: rgba(255, 252, 240, 0.55);
+}
+.creator-personarum-page .creator-cosmic-mark-detail h3 {
+  margin: 0;
+  color: var(--cp-green);
+  font-size: 1.35rem;
+}
+.creator-personarum-page .creator-cosmic-mark-detail p {
+  margin: 0;
+  color: #65583f;
+  line-height: 1.3;
+}
+
+
+/* Director assignment selection and unassigned ability-roll pool. */
+.creator-personarum-page .creator-assignment-section {
+  border-color: rgba(177, 138, 72, 0.7);
+}
+.creator-personarum-page .creator-assignment-section > .creator-field,
+.creator-personarum-page .creator-assignment-summary {
+  margin-top: 0.8rem;
+}
+.creator-personarum-page .creator-assignment-section > button {
+  margin-top: 0.65rem;
+}
+.creator-personarum-page .creator-assignment-summary {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--cp-gold);
+  background: rgba(255, 252, 240, 0.55);
+  color: var(--cp-ink);
+}
+.creator-personarum-page .creator-assignment-summary[hidden] {
+  display: none;
+}
+.creator-personarum-page .creator-assignment-summary p {
+  margin: 0;
+  line-height: 1.25;
+}
+.creator-personarum-page .creator-assignment-summary ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem 1.2rem;
+  margin: 0;
+  padding-left: 1.6rem;
+}
+.creator-personarum-page .creator-assignment-summary li {
+  padding: 0.25rem 0;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 520px) {
+  .creator-personarum-page .creator-assignment-summary ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* Six unique director-assigned rolls mapped to base character abilities. */
+.creator-personarum-page .creator-ability-assignment {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(110, 82, 41, 0.25);
+}
+.creator-personarum-page .creator-ability-assignment[hidden] {
+  display: none;
+}
+.creator-personarum-page .creator-ability-assignment h3 {
+  margin: 0;
+  color: var(--cp-green);
+  font-size: 1.25rem;
+}
+.creator-personarum-page .creator-ability-assignment > p {
+  margin: 0;
+}
+.creator-personarum-page .creator-ability-assignment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.creator-personarum-page .creator-ability-assignment-grid .creator-field {
+  min-width: 0;
+}
+.creator-personarum-page .creator-ability-assignment-grid select:disabled {
+  opacity: 0.65;
+}
+@media (max-width: 520px) {
+  .creator-personarum-page .creator-ability-assignment-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* Appendix — canonical city record, cartographic notice and city chronicle. */
+.creator-personarum-page .creator-origin-details{display:grid;gap:.9rem;margin:0;color:var(--cp-ink);}
+.creator-personarum-page .creator-origin-details .creator-origin-source,.creator-personarum-page .creator-origin-details .creator-origin-empty{margin:0;color:#706247;font-size:.95rem;line-height:1.35;}
+.creator-personarum-page .creator-origin-detail-block{display:grid;gap:.35rem;padding:.85rem 1rem;border-left:2px solid var(--cp-gold);background:rgba(255,252,240,.5);}
+.creator-personarum-page .creator-origin-detail-block h3{margin:0;color:var(--cp-green);font-size:1.05rem;letter-spacing:.055em;}
+.creator-personarum-page .creator-origin-detail-block p{margin:0;color:#54472f;line-height:1.38;}
+
+
+/* ===== Mapa del mundo: paso "¿De dónde viene tu personaje?" ===== */
+.creator-origin-step { width: min(1240px, 100%); margin: clamp(1.4rem, 4vh, 3rem) auto; padding: 0 1rem; box-sizing: border-box; color: var(--cp-ink); }
+.creator-origin-step[hidden], .creator-map-tooltip[hidden], .creator-atlas-empty[hidden], .creator-atlas-content[hidden], .creator-compare[hidden], .creator-origin-summary[hidden] { display: none; }
+.creator-origin-intro { max-width: 760px; margin-bottom: 1.2rem; }
+.creator-origin-intro h1 { margin: .3rem 0 .6rem; font: 600 clamp(1.5rem, 4vw, 2.3rem)/1.1 "Oswald", sans-serif; letter-spacing: .04em; }
+.creator-origin-lead { font: 400 1.15rem/1.45 "Cormorant Garamond", serif; margin: 0 0 .8rem; }
+.creator-origin-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr); gap: 1.2rem; align-items: start; }
+.creator-map-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+.creator-map-tool { min-width: 2.6rem; min-height: 2.6rem; border: 1px solid var(--cp-rule); background: var(--cp-paper-light); color: var(--cp-ink); font: 600 1.1rem "Oswald", sans-serif; cursor: pointer; }
+.creator-map-tool-wide { padding: 0 .9rem; font-size: .85rem; letter-spacing: .08em; }
+.creator-map-tool:disabled { opacity: .4; cursor: default; }
+.creator-map-hint { font: italic 400 .95rem "Cormorant Garamond", serif; color: var(--cp-ink-soft); }
+.creator-map-viewport { overflow: auto; max-height: 82vh; border: 2px solid var(--cp-rule); background: var(--cp-paper); box-shadow: 0 8px 22px rgba(60, 40, 15, .28); -webkit-overflow-scrolling: touch; }
+.creator-map-canvas { position: relative; width: 100%; }
+.creator-map-image { display: block; width: 100%; height: auto; user-select: none; }
+.creator-map-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.creator-map-tooltip { position: absolute; transform: translate(-50%, -165%); padding: .25rem .6rem; background: rgba(36, 28, 16, .92); color: #f5edd9; font: 600 .78rem "Oswald", sans-serif; letter-spacing: .05em; white-space: nowrap; pointer-events: none; z-index: 3; }
+.creator-map-place { cursor: pointer; outline: none; }
+.creator-map-area { fill: rgba(255, 236, 170, .07); stroke: transparent; stroke-width: 2; vector-effect: non-scaling-stroke; pointer-events: all; transition: fill .16s, stroke .16s; }
+.creator-map-place:hover .creator-map-area, .creator-map-place:focus-visible .creator-map-area { fill: rgba(224, 190, 110, .28); stroke: rgba(139, 45, 26, .85); }
+.creator-map-place--area.is-active .creator-map-area { fill: rgba(224, 190, 110, .34); stroke: #8b2d1a; }
+.creator-map-place--area.is-origin .creator-map-area { fill: rgba(57, 75, 54, .28); stroke: var(--cp-green); }
+.creator-map-hit { fill: transparent; pointer-events: all; }
+.creator-map-dot { fill: #8b2d1a; stroke: #f5edd9; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.creator-map-ring { fill: rgba(245, 237, 217, .2); stroke: rgba(139, 45, 26, .6); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.creator-map-place--approx .creator-map-ring { stroke-dasharray: 3 3; }
+.creator-map-origin-ring { fill: none; stroke: transparent; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.creator-map-place--marker:hover .creator-map-ring, .creator-map-place--marker:focus-visible .creator-map-ring, .creator-map-place--marker.is-active .creator-map-ring { stroke: #8b2d1a; stroke-width: 2.5; fill: rgba(224, 190, 110, .45); }
+.creator-map-place--marker.is-origin .creator-map-dot { fill: var(--cp-green); }
+.creator-map-place--marker.is-origin .creator-map-origin-ring { stroke: var(--cp-green); }
+.creator-map-place:focus-visible .creator-map-ring { stroke-width: 3; }
+.creator-map-legend { display: flex; flex-wrap: wrap; gap: 1rem; margin: .6rem 0; font: 500 .8rem "Oswald", sans-serif; letter-spacing: .06em; color: var(--cp-ink-soft); }
+.creator-map-legend i { display: inline-block; width: .8rem; height: .8rem; margin-right: .3rem; vertical-align: -.1rem; }
+.creator-legend-dot { border-radius: 50%; background: #8b2d1a; }
+.creator-legend-area { background: rgba(224, 190, 110, .55); border: 1px solid #8b2d1a; }
+.creator-legend-origin { border-radius: 50%; background: var(--cp-green); }
+.creator-map-list { border: 1px solid var(--cp-rule); background: var(--cp-paper-light); }
+.creator-map-list summary { padding: .7rem .9rem; font: 600 .9rem "Oswald", sans-serif; letter-spacing: .1em; cursor: pointer; }
+.creator-map-list-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .4rem 1.2rem; padding: 0 .9rem .9rem; }
+.creator-map-list-group h3 { margin: .5rem 0 .3rem; font: 600 .8rem "Oswald", sans-serif; letter-spacing: .1em; color: var(--cp-gold); }
+.creator-map-list-group ul { list-style: none; margin: 0; padding: 0; }
+.creator-map-list-item { display: flex; width: 100%; min-height: 2.6rem; align-items: baseline; gap: .5rem; padding: .35rem .5rem; border: 0; border-bottom: 1px dotted var(--cp-rule); background: transparent; color: var(--cp-ink); font: 400 1.05rem "Cormorant Garamond", serif; text-align: left; cursor: pointer; }
+.creator-map-list-item:hover, .creator-map-list-item.is-active { background: rgba(224, 190, 110, .3); }
+.creator-map-list-kind { margin-left: auto; font: 500 .7rem "Oswald", sans-serif; letter-spacing: .08em; color: var(--cp-ink-soft); }
+.creator-map-list-flag { font: 600 .7rem "Oswald", sans-serif; color: var(--cp-green); }
+.creator-atlas-panel { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; padding: 1.1rem 1.2rem; border: 2px solid var(--cp-rule); background: linear-gradient(180deg, var(--cp-paper-light), var(--cp-paper)); box-shadow: 0 8px 22px rgba(60, 40, 15, .25); }
+.creator-atlas-empty h2, .creator-atlas-header h2 { margin: .2rem 0 .5rem; font: 600 1.35rem/1.15 "Oswald", sans-serif; letter-spacing: .04em; }
+.creator-atlas-empty p, .creator-atlas-content p, .creator-atlas-content li, .creator-atlas-content dd { font: 400 1.1rem/1.4 "Cormorant Garamond", serif; }
+.creator-atlas-header { display: flex; justify-content: space-between; gap: .6rem; align-items: flex-start; }
+.creator-atlas-close { flex: none; width: 2.6rem; height: 2.6rem; border: 1px solid var(--cp-rule); background: transparent; color: var(--cp-ink); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.creator-atlas-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0; }
+.creator-atlas-origin-button, .creator-atlas-compare-button, .creator-compare-link, .creator-compare-origin, .creator-compare-remove, .creator-atlas-place-link { min-height: 2.6rem; padding: .4rem .8rem; border: 1px solid var(--cp-green); background: var(--cp-green); color: #f5edd9; font: 600 .78rem "Oswald", sans-serif; letter-spacing: .08em; cursor: pointer; }
+.creator-atlas-compare-button, .creator-compare-link, .creator-compare-remove, .creator-atlas-place-link { background: transparent; color: var(--cp-ink); border-color: var(--cp-rule); }
+.creator-atlas-origin-button.is-chosen, .creator-compare-origin.is-chosen { background: var(--cp-green-dark); }
+.creator-atlas-compare-button.is-chosen { background: rgba(224, 190, 110, .4); }
+.creator-atlas-neutral, .creator-atlas-note, .creator-atlas-source { font-style: italic; color: var(--cp-ink-soft); }
+.creator-atlas-section h3 { margin: 1rem 0 .3rem; font: 600 .85rem "Oswald", sans-serif; letter-spacing: .1em; color: var(--cp-gold); border-bottom: 1px solid var(--cp-rule); }
+.creator-atlas-intro { font-style: italic; }
+.creator-atlas-fields div { display: grid; grid-template-columns: 7.5rem 1fr; gap: .6rem; padding: .3rem 0; border-bottom: 1px dotted var(--cp-rule); }
+.creator-atlas-fields dt { font: 600 .78rem "Oswald", sans-serif; letter-spacing: .08em; color: var(--cp-ink-soft); }
+.creator-atlas-fields dd { margin: 0; }
+.creator-atlas-list { margin: 0; padding-left: 1.2rem; }
+.creator-atlas-places { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
+.creator-compare { margin-top: 1.4rem; }
+.creator-compare h2 { font: 600 1.1rem "Oswald", sans-serif; letter-spacing: .1em; }
+.creator-compare-scroll { overflow-x: auto; }
+.creator-compare-table { min-width: 560px; width: 100%; border-collapse: collapse; background: var(--cp-paper-light); }
+.creator-compare-table th, .creator-compare-table td { padding: .5rem .7rem; border: 1px solid var(--cp-rule); vertical-align: top; text-align: left; font: 400 1rem/1.35 "Cormorant Garamond", serif; }
+.creator-compare-table thead th { font-family: "Oswald", sans-serif; }
+.creator-compare-name { display: block; margin-bottom: .4rem; font-size: 1rem; letter-spacing: .05em; }
+.creator-compare-table th button { display: block; width: 100%; margin-top: .3rem; }
+.creator-origin-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem; margin-top: 1.4rem; padding: .9rem 1rem; border: 1px solid var(--cp-rule); background: var(--cp-paper-light); }
+.creator-origin-bar p { margin: 0; flex: 1 1 260px; }
+.creator-origin-bar-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.creator-origin-summary { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin: 0 0 1rem; padding: .7rem .9rem; border: 1px solid var(--cp-rule); background: rgba(224, 190, 110, .18); }
+.creator-origin-summary-text { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; }
+.creator-origin-summary-label { font: 600 .75rem "Oswald", sans-serif; letter-spacing: .1em; color: var(--cp-gold); }
+.creator-map-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.creator-map-calibration { margin-top: .6rem; padding: .6rem .8rem; border: 2px dashed #8b2d1a; background: rgba(255, 255, 255, .5); font: 500 .9rem "Oswald", sans-serif; }
+@media (max-width: 900px) {
+  .creator-origin-layout { grid-template-columns: 1fr; }
+  .creator-atlas-panel { position: static; max-height: none; }
+  .creator-map-viewport { max-height: 70vh; }
+  .creator-atlas-fields div { grid-template-columns: 1fr; gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .creator-map-area { transition: none; } }

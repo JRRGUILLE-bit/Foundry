@@ -1,0 +1,10 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Opciones locales</title>
+<main><h1>Trasladar opciones del creador</h1>
+<p>Elegí el mismo lugar que ocupa tu personaje en la lista original. Cerrá las otras pestañas del creador antes de importar.</p>
+<p>Solo se incluyen opciones de catálogo, nivel e idioma de borradores sin finalizar. Quedan afuera nombres, texto libre, fichas, asignaciones, claves y partidas. No borra el original. El borrador importado queda local para evitar duplicados en Sheets.</p>
+<label>Borrador <select id="slot"><option value="0">Explorar el mundo</option></select></label>
+<input type="file" id="file" accept=".json" aria-label="Archivo local"><button id="prepare">Revisar</button>
+<pre aria-live="polite" id="preview"></pre><button id="go" disabled>Continuar</button>
+<p><a href="creator-personarum.html">Volver al creador</a></p></main><script src="transfer.js"></script></html>
