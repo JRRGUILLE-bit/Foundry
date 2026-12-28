@@ -60,7 +60,7 @@ The Spanish [README](README.md), [AGENTS.md](AGENTS.md), [first-run guide](00-ST
 
 ## Author
 
-**Guillermo Barbeito** — Computer Engineer focused on IT Support, Product Support and Technical Operations.
+**Guillermo Barbeito** — IT support, product support and technical operations professional.
 
 - GitHub: https://github.com/JRRGUILLE-bit
 - LinkedIn: https://www.linkedin.com/in/guillermo-barbeito-040632340/
