@@ -1,7 +1,7 @@
 {
   "enabled": true,
-  "online": false,
-  "host": "SANTI",
-  "url": "https://santipc.tail278254.ts.net/",
-  "updatedAt": "2026-12-08T12:25:14Z"
+  "online": true,
+  "host": "TVnFoundry",
+  "url": "https://tvnfoundry.tail14416e.ts.net:10000/join",
+  "updatedAt": "2027-01-02T07:09:48Z"
 }

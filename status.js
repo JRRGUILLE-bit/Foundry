@@ -2,7 +2,7 @@
   "use strict";
 
   const STATUS_URL = "server-status.json";
-  const FOUNDRY_URL = "http://167.57.189.66:30000/join";
+  const FOUNDRY_URL = "https://tvnfoundry.tail14416e.ts.net:10000/join";
   const POLL_INTERVAL = 30000;
   const PROBE_TIMEOUT = 7000;
 
@@ -39,7 +39,7 @@
     setMastheadState(state);
 
     // The Foundry button always points directly to the live game endpoint.
-    // Keep it enabled even when the status monitor cannot probe the HTTP endpoint.
+    // Keep it enabled even when the status monitor cannot probe the HTTPS endpoint.
     foundryLink.href = FOUNDRY_URL;
     foundryLink.setAttribute("aria-disabled", "false");
     foundryLink.removeAttribute("tabindex");
