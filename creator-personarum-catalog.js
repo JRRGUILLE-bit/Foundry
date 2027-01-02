@@ -44,15 +44,6 @@
   let pendingRestoredSpells = null;
   let pendingRestoredClassSkills = null;
   let pendingRestoredBackgroundSkills = null;
-  let pendingRestoredBackgroundChoices = null;
-  window.addEventListener('creator-personarum:restore-background-choices', event => {
-    pendingRestoredBackgroundChoices = event.detail || {};
-    window.creatorPersonarumApplyRestoredBackgroundChoices?.();
-  });
-  window.addEventListener('creator-personarum:reset-background-choices', () => {
-    pendingRestoredBackgroundChoices = null;
-    window.creatorPersonarumResetBackgroundChoices?.();
-  });
   let pendingRestoredLineageSkills = null;
   let pendingRestoredLineageLanguages = null;
   let pendingRestoredLineageAbilities = null;
@@ -1641,15 +1632,7 @@
     if (!select || !details || !status || !hiddenInput) return;
 
     const seen = new Set();
-    // Explicit Director vetoes in Firmamentum character-data/campaign/background-decisions.json.
-    // Never reintroduce them if a stale generated catalogue is loaded.
-    const excludedBackgroundIds = new Set([
-      'background.uthgardt_tribe_member',
-      'background.waterdhavian_noble',
-      'background.mage_of_high_sorcery'
-    ]);
     const rows = records.filter(item => item.category === 'background' &&
-      !excludedBackgroundIds.has(item.id) &&
       ['approved', 'approved_with_restriction'].includes(item.campaign_status))
       .sort((a, b) => String(a.name_es || a.name).localeCompare(String(b.name_es || b.name)) ||
         String(a.source).localeCompare(String(b.source)));
@@ -1796,12 +1779,9 @@
         backgroundLanguageDetails.appendChild(item);
       }
       const used = new Set(fixed);
-      for (const key of Object.keys(selectedBackgroundLanguages)) {
-        if (!definitions.some(definition => definition.key === key)) delete selectedBackgroundLanguages[key];
-      }
       definitions.forEach(definition => {
         const values = Array.isArray(selectedBackgroundLanguages[definition.key])
-          ? [...new Set(selectedBackgroundLanguages[definition.key])].filter(key => definition.options.includes(key) && !used.has(key)).slice(0, definition.count)
+          ? selectedBackgroundLanguages[definition.key].filter(key => definition.options.includes(key) && !used.has(key)).slice(0, definition.count)
           : [];
         selectedBackgroundLanguages[definition.key] = values;
         const heading = document.createElement('li');
@@ -1950,12 +1930,9 @@
         backgroundToolDetails.appendChild(item);
       }
       const used = new Set(fixed.map(tool => tool.id));
-      for (const key of Object.keys(selectedBackgroundTools)) {
-        if (!definitions.some(definition => definition.key === key)) delete selectedBackgroundTools[key];
-      }
       definitions.forEach(definition => {
         const values = Array.isArray(selectedBackgroundTools[definition.key])
-          ? [...new Set(selectedBackgroundTools[definition.key])].filter(id => definition.options.some(tool => tool.id === id) && !used.has(id)).slice(0, definition.count)
+          ? selectedBackgroundTools[definition.key].filter(id => definition.options.some(tool => tool.id === id) && !used.has(id)).slice(0, definition.count)
           : [];
         selectedBackgroundTools[definition.key] = values;
         const heading = document.createElement('li');
@@ -2430,37 +2407,6 @@
       render(restored);
     };
 
-    const sanitizeBackgroundChoices = choices => Object.fromEntries(
-      Object.entries(choices && typeof choices === 'object' && !Array.isArray(choices) ? choices : {})
-        .filter(([key, values]) => /^(group-|tool-group-)[a-z0-9-]+$/.test(key) && Array.isArray(values))
-        .map(([key, values]) => [key, [...new Set(values.filter(value => typeof value === 'string'))]])
-    );
-    window.creatorPersonarumApplyRestoredBackgroundChoices = () => {
-      if (!pendingRestoredBackgroundChoices) return;
-      const restored = pendingRestoredBackgroundChoices;
-      pendingRestoredBackgroundChoices = null;
-      const value = String(restored.background || '');
-      if (!value || !Array.from(select.options).some(option => option.value === value)) return;
-      if (select.value !== value) {
-        select.value = value;
-        select.dispatchEvent(new Event('change', { bubbles: false }));
-      }
-      selectedBackgroundLanguages = sanitizeBackgroundChoices(restored.languages);
-      Object.keys(selectedBackgroundTools).forEach(key => delete selectedBackgroundTools[key]);
-      Object.assign(selectedBackgroundTools, sanitizeBackgroundChoices(restored.tools));
-      activeBackgroundLanguageValue = value;
-      activeBackgroundToolValue = value;
-      const chosen = selectedRows.find(item => item.id === select.selectedOptions[0]?.dataset.creatorCatalogId);
-      renderBackgroundLanguages(chosen || null);
-      renderBackgroundTools(chosen || null);
-    };
-    window.creatorPersonarumResetBackgroundChoices = () => {
-      selectedBackgroundLanguages = {};
-      Object.keys(selectedBackgroundTools).forEach(key => delete selectedBackgroundTools[key]);
-      syncBackgroundLanguageValue();
-      syncBackgroundToolValue();
-    };
-
     window.creatorPersonarumGetBackgroundSkillSelection = () => ({
       requiredCount: activeChoiceCount,
       selected: [...selectedSkills],
@@ -2497,7 +2443,6 @@
     window.creatorPersonarumApplyBackgroundModeVisibility = applyModeVisibility;
     applyModeVisibility();
     render();
-    window.creatorPersonarumApplyRestoredBackgroundChoices();
   }
   function appendClassSkillChoices(records) {
     const classSelect = byId('creator-character-class');

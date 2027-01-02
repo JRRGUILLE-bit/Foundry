@@ -361,8 +361,9 @@ const excludedBackgroundNames = new Set(excludedBackgrounds.map(record => String
 if (expectedBackgrounds.size !== approvedBackgrounds.length + conditionalBackgrounds.length) {
   throw new Error("Campaign background decisions contain duplicate approved names.");
 }
-if (!approvedBackgrounds.length || [...expectedBackgrounds.keys()].some(name => !name || excludedBackgroundNames.has(name))) {
-  throw new Error("Campaign background decisions are empty or conflict with explicit exclusions.");
+if (approvedBackgrounds.length !== 52 || conditionalBackgrounds.length !== 1 ||
+    conditionalBackgrounds[0]?.name !== "Mage of High Sorcery") {
+  throw new Error("Unexpected campaign background approval totals or conditional option.");
 }
 if (backgroundRecords.length !== expectedBackgrounds.size) {
   throw new Error("Background dataset count does not match explicit campaign approvals.");
@@ -414,6 +415,10 @@ for (const background of backgroundRecords) {
 if (seenBackgroundNames.size !== expectedBackgrounds.size ||
     [...expectedBackgrounds.keys()].some(name => !seenBackgroundNames.has(name))) {
   throw new Error("Background dataset is missing one or more explicitly approved names.");
+}
+const mageBackground = backgroundRecords.find(record => record.name?.en === "Mage of High Sorcery");
+if (JSON.stringify(mageBackground?.availability?.kingdoms) !== JSON.stringify(["Sorcerer Kingdom", "Imperio Gris"])) {
+  throw new Error("Mage of High Sorcery must be restricted to Sorcerer Kingdom and Imperio Gris.");
 }
 
 // Player language options come only from the canonical, campaign-approved language file.

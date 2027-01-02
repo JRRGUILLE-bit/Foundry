@@ -48,9 +48,9 @@
     "feat_campaign_eligibility_is_preserved": true
   },
   "totals": {
-    "included_records": 505,
+    "included_records": 508,
     "included_by_category": {
-      "background": 50,
+      "background": 53,
       "class": 13,
       "species": 30,
       "subclass": 39,
@@ -71,7 +71,7 @@
       "source_page": 127,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -274,7 +274,7 @@
       "source_page": 191,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -483,7 +483,7 @@
       "source_page": 192,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -728,7 +728,7 @@
       "source_page": 31,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -995,7 +995,7 @@
       "source_page": 128,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -1245,7 +1245,7 @@
         }
       ],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -1586,7 +1586,7 @@
         }
       ],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -1805,7 +1805,7 @@
         }
       ],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -1934,7 +1934,7 @@
       "source_page": 129,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -2271,7 +2271,7 @@
       "source_page": 130,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -2489,7 +2489,7 @@
         }
       ],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -2692,7 +2692,7 @@
         }
       ],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -3478,7 +3478,7 @@
       "source_page": 131,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -3907,7 +3907,7 @@
       "source_page": 6,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -4142,7 +4142,7 @@
       "source_page": 132,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -4409,7 +4409,7 @@
       "source_page": 34,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -4670,7 +4670,7 @@
       "source_page": 134,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -4894,7 +4894,7 @@
         }
       ],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -5200,7 +5200,7 @@
       "source_page": 35,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -5238,7 +5238,7 @@
           ]
         }
       ],
-      "startingEquipmentText": "A magnifying glass, evidence from a past case (choose one or roll for a trinket from the Horror Trinkets), a set of common clothes, and 10 gp",
+      "startingEquipmentText": "A {@item magnifying glass|PHB}, evidence from a past case (choose one or roll for a trinket from the {@item Horror Trinket|VRGR|Horror Trinkets} later in this chapter), a {@item Common Clothes|PHB|set of common clothes}, and 10 gp",
       "startingEquipmentLanguage": "en",
       "startingEquipmentOverriddenFromBase": false,
       "backgroundFeature": {
@@ -5288,7 +5288,7 @@
             ]
           }
         ],
-        "starting_equipment_text": "A magnifying glass, evidence from a past case (choose one or roll for a trinket from the Horror Trinkets), a set of common clothes, and 10 gp",
+        "starting_equipment_text": "A {@item magnifying glass|PHB}, evidence from a past case (choose one or roll for a trinket from the {@item Horror Trinket|VRGR|Horror Trinkets} later in this chapter), a {@item Common Clothes|PHB|set of common clothes}, and 10 gp",
         "starting_equipment_language": "en",
         "starting_equipment_overridden_from_base": false,
         "feature": {
@@ -5355,262 +5355,6 @@
                 ]
               }
             ]
-          },
-          {
-            "type": "section",
-            "name": "Horror Characteristics",
-            "id": "0a4",
-            "entries": [
-              "Characters in a horror-focused campaign might have distinct motivations and characteristics. Use the following tables to supplement your background's suggested characteristics or to inspire those of your own design.",
-              {
-                "type": "table",
-                "caption": "Horror Character Personality Traits",
-                "colLabels": [
-                  "d12",
-                  "Personality Trait"
-                ],
-                "colStyles": [
-                  "col-2 text-center",
-                  "col-10"
-                ],
-                "rows": [
-                  [
-                    "1",
-                    "I had an encounter that I believe gives me a special affinity with a supernatural creature or event."
-                  ],
-                  [
-                    "2",
-                    "A signature piece of clothing or distinct weapon serves as an emblem of who I am."
-                  ],
-                  [
-                    "3",
-                    "I never accept that I'm out of my depth."
-                  ],
-                  [
-                    "4",
-                    "I must know the answer to every secret. No door remains unopened in my presence."
-                  ],
-                  [
-                    "5",
-                    "I let people underestimate me, revealing my full competency only to those close to me."
-                  ],
-                  [
-                    "6",
-                    "I compulsively seek to collect trophies of my travels and victories."
-                  ],
-                  [
-                    "7",
-                    "It doesn't matter if the whole world's against me. I'll always do what I think is right."
-                  ],
-                  [
-                    "8",
-                    "I have morbid interests and a macabre aesthetic."
-                  ],
-                  [
-                    "9",
-                    "I have a personal ritual, mantra, or relaxation method I use to deal with stress."
-                  ],
-                  [
-                    "10",
-                    "Nothing is more important than life, and I never leave anyone in danger."
-                  ],
-                  [
-                    "11",
-                    "I'm quick to jump to extreme solutions. Why risk a lesser option not working?"
-                  ],
-                  [
-                    "12",
-                    "I'm easily startled, but I'm not a coward."
-                  ]
-                ]
-              },
-              {
-                "type": "table",
-                "caption": "Horror Character Ideals",
-                "colLabels": [
-                  "d12",
-                  "Ideal"
-                ],
-                "colStyles": [
-                  "col-2 text-center",
-                  "col-10"
-                ],
-                "rows": [
-                  [
-                    "1",
-                    "Adrenaline. I've experienced such strangeness that now I feel alive only in extreme situations."
-                  ],
-                  [
-                    "2",
-                    "Balance. I strive to counter the deeds of someone for whom I feel responsible."
-                  ],
-                  [
-                    "3",
-                    "Bound. I've wronged someone and must work their will to avoid their curse."
-                  ],
-                  [
-                    "4",
-                    "Escape. I believe there is something beyond the world I know, and I need to find it."
-                  ],
-                  [
-                    "5",
-                    "Legacy. I must do something great so that I'm remembered, and my time is running out."
-                  ],
-                  [
-                    "6",
-                    "Misdirection. I work vigorously to keep others from realizing my flaws or misdeeds."
-                  ],
-                  [
-                    "7",
-                    "Obsession. I've lived this way for so long that I can't imagine another way."
-                  ],
-                  [
-                    "8",
-                    "Obligation. I owe it to my people, faith, family, or teacher to continue a vaunted legacy."
-                  ],
-                  [
-                    "9",
-                    "Promise. My life is no longer my own. I must fulfill the dream of someone who's gone."
-                  ],
-                  [
-                    "10",
-                    "Revelation. I need to know what lies beyond the mysteries of death, the world, or the Mists."
-                  ],
-                  [
-                    "11",
-                    "Sanctuary. I know the forces at work in the world and strive to create islands apart from them."
-                  ],
-                  [
-                    "12",
-                    "Truth. I care about the truth above all else, even if it doesn't benefit anyone."
-                  ]
-                ]
-              },
-              {
-                "type": "table",
-                "caption": "Horror Character Bonds",
-                "colLabels": [
-                  "d12",
-                  "Bond"
-                ],
-                "colStyles": [
-                  "col-2 text-center",
-                  "col-10"
-                ],
-                "rows": [
-                  [
-                    "1",
-                    "I desperately need to get back to someone or someplace, but I lost them in the Mists."
-                  ],
-                  [
-                    "2",
-                    "Everything I do is in the service of a powerful master, one I must keep a secret from everyone."
-                  ],
-                  [
-                    "3",
-                    "I owe much to my vanished mentor. I seek to continue their work even as I search to find them."
-                  ],
-                  [
-                    "4",
-                    "I've seen great darkness, and I'm committed to being a light against it—the light of all lights."
-                  ],
-                  [
-                    "5",
-                    "Someone I love has become a monster, murderer, or other threat. It's up to me to redeem them."
-                  ],
-                  [
-                    "6",
-                    "The world has been convinced of a terrible lie. It's up to me to reveal the truth."
-                  ],
-                  [
-                    "7",
-                    "I deeply miss someone and am quick to adopt people who remind me of them."
-                  ],
-                  [
-                    "8",
-                    "A great evil dwells within me. I will fight against it and the world's other evils for as long as I can."
-                  ],
-                  [
-                    "9",
-                    "I'm desperately seeking a cure to an affliction or a curse, either for someone close to me for myself."
-                  ],
-                  [
-                    "10",
-                    "Spirits are drawn to me. I do all I can to help them find peace."
-                  ],
-                  [
-                    "11",
-                    "I use my cunning mind to solve mysteries and find justice for those who've been wronged."
-                  ],
-                  [
-                    "12",
-                    "I lost someone I care about, but I still see them in guilty visions, recurring dreams, or as a spirit."
-                  ]
-                ]
-              },
-              {
-                "type": "table",
-                "caption": "Horror Character Flaws",
-                "colLabels": [
-                  "d12",
-                  "Flaw"
-                ],
-                "colStyles": [
-                  "col-2 text-center",
-                  "col-10"
-                ],
-                "rows": [
-                  [
-                    "1",
-                    "I believe doom follows me and that anyone who gets close to me will face a tragic end."
-                  ],
-                  [
-                    "2",
-                    "I'm convinced something is after me, appearing in mirrors, dreams, and places where no one could."
-                  ],
-                  [
-                    "3",
-                    "I'm especially superstitious and live life seeking to avoid bad luck, wicked spirits, or the Mists."
-                  ],
-                  [
-                    "4",
-                    "I've done unspeakable evil and will do anything to prevent others from finding out."
-                  ],
-                  [
-                    "5",
-                    "I am exceptionally credulous and believe any story or legend immediately."
-                  ],
-                  [
-                    "6",
-                    "I'm a skeptic and don't believe in the power of rituals, religion, superstition, or spirits."
-                  ],
-                  [
-                    "7",
-                    "I know my future is written and that anything I do will lead to a prophesied end."
-                  ],
-                  [
-                    "8",
-                    "I need to find the best in everyone and everything, even when that means denying obvious malice."
-                  ],
-                  [
-                    "9",
-                    "I've seen the evil of a type of place—like forests, cities, or graveyards—and resist going there."
-                  ],
-                  [
-                    "10",
-                    "I'm exceptionally cautious, planning laboriously and devising countless contingencies."
-                  ],
-                  [
-                    "11",
-                    "I have a reputation for defeating a great evil, but that's a lie and the wicked force knows."
-                  ],
-                  [
-                    "12",
-                    "I know the ends always justify the means and am quick to make sacrifices to attain my goals."
-                  ]
-                ]
-              }
-            ]
           }
         ],
         "feat_grants": [],
@@ -5673,7 +5417,7 @@
         }
       ],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -5841,6 +5585,217 @@
                 {
                   "special": "signet, banner, or seal representing your place or rank in the order"
                 },
+                {
+                  "item": "pouch|phb",
+                  "containsValue": 1000
+                }
+              ]
+            }
+          ],
+          "source_modifications": null
+        }
+      }
+    },
+    {
+      "category": "background",
+      "id": "background.mage_of_high_sorcery",
+      "name": "Mage of High Sorcery",
+      "name_en": "Mage of High Sorcery",
+      "name_es": "Mago de Alta Hechicería",
+      "source": "DSotDQ",
+      "source_page": 30,
+      "source_refs": [],
+      "campaign_status": "approved_with_restriction",
+      "data_quality": "source_extracted_pending_mechanical_validation",
+      "restriction": "Disponible exclusivamente para personajes de Sorcerer Kingdom o Imperio Gris. En «Ya sé lo que me quiero jugar», elegir este trasfondo limita el reino a esos dos; en «Explorar el mundo», solo se muestra tras elegir uno de esos reinos.",
+      "availability": {
+        "kingdoms": [
+          "Sorcerer Kingdom",
+          "Imperio Gris"
+        ]
+      },
+      "inherits_from": null,
+      "skillProficiencies": [
+        {
+          "arcana": true,
+          "history": true
+        }
+      ],
+      "toolProficiencies": [],
+      "languageProficiencies": [
+        {
+          "anyStandard": 2
+        }
+      ],
+      "startingEquipment": [
+        {
+          "_": [
+            "ink (1-ounce bottle)|phb",
+            "ink pen|phb",
+            "common clothes|phb",
+            {
+              "item": "pouch|phb",
+              "containsValue": 1000
+            }
+          ]
+        }
+      ],
+      "startingEquipmentText": "A {@item Ink (1-ounce bottle)|PHB|bottle of colored ink}, an {@item ink pen|phb}, a set of {@item common clothes|phb}, and a {@item pouch|phb} containing 10 gp",
+      "startingEquipmentLanguage": "en",
+      "startingEquipmentOverriddenFromBase": false,
+      "backgroundFeature": {
+        "name": {
+          "en": "Initiate of High Sorcery",
+          "es": "Iniciado de la Alta Hechicería"
+        },
+        "description": "You gain the {@feat Initiate of High Sorcery|DSotDQ} feat.\n\nIn addition, the Mages of High Sorcery provide you with free, modest lodging and food indefinitely at any occupied Tower of High Sorcery and for one night at the home of an organization member.",
+        "description_language": "en",
+        "entries": [
+          "You gain the {@feat Initiate of High Sorcery|DSotDQ} feat.",
+          "In addition, the Mages of High Sorcery provide you with free, modest lodging and food indefinitely at any occupied Tower of High Sorcery and for one night at the home of an organization member."
+        ]
+      },
+      "featGrants": [
+        {
+          "initiate of high sorcery|dsotdq": true
+        }
+      ],
+      "additionalSpells": null,
+      "backgroundMechanics": {
+        "skill_proficiencies": [
+          "arcana",
+          "history"
+        ],
+        "skill_choices": [],
+        "tool_proficiencies": [],
+        "tool_choices": [],
+        "languages": [],
+        "language_choices": [
+          {
+            "count": 2,
+            "from_categories": [
+              "anyStandard"
+            ]
+          }
+        ],
+        "starting_equipment": [
+          {
+            "_": [
+              "ink (1-ounce bottle)|phb",
+              "ink pen|phb",
+              "common clothes|phb",
+              {
+                "item": "pouch|phb",
+                "containsValue": 1000
+              }
+            ]
+          }
+        ],
+        "starting_equipment_text": "A {@item Ink (1-ounce bottle)|PHB|bottle of colored ink}, an {@item ink pen|phb}, a set of {@item common clothes|phb}, and a {@item pouch|phb} containing 10 gp",
+        "starting_equipment_language": "en",
+        "starting_equipment_overridden_from_base": false,
+        "feature": {
+          "name": {
+            "en": "Initiate of High Sorcery",
+            "es": "Iniciado de la Alta Hechicería"
+          },
+          "description": "You gain the {@feat Initiate of High Sorcery|DSotDQ} feat.\n\nIn addition, the Mages of High Sorcery provide you with free, modest lodging and food indefinitely at any occupied Tower of High Sorcery and for one night at the home of an organization member.",
+          "description_language": "en",
+          "entries": [
+            "You gain the {@feat Initiate of High Sorcery|DSotDQ} feat.",
+            "In addition, the Mages of High Sorcery provide you with free, modest lodging and food indefinitely at any occupied Tower of High Sorcery and for one night at the home of an organization member."
+          ]
+        },
+        "additional_entries": [
+          {
+            "type": "entries",
+            "name": "Building a Mage of High Sorcery Character",
+            "entries": [
+              "Mages of High Sorcery are typically sorcerers, warlocks, or wizards and might have any subclass. Spellcasters who gain their magic through devotion are less likely to be welcomed among the traditionalist mages. Nevertheless, the Mages of High Sorcery are shrewd, and they rarely let unique opportunities or individuals pass them by. Even members of martial classes who train in magic might find a rare place among the group's three orders.",
+              {
+                "type": "entries",
+                "name": "Mage of High Sorcery Trinkets",
+                "entries": [
+                  "When you make your character, roll once on the Mage of High Sorcery Trinkets table instead of on the {@item trinket|phb|Trinkets table} in the Player's Handbook for your starting trinket.",
+                  {
+                    "type": "table",
+                    "caption": "Mage of High Sorcery Trinkets",
+                    "colLabels": [
+                      "d6",
+                      "Trinket"
+                    ],
+                    "colStyles": [
+                      "col-1 text-center",
+                      "col-11"
+                    ],
+                    "rows": [
+                      [
+                        "1",
+                        "An unopened letter from your first teacher"
+                      ],
+                      [
+                        "2",
+                        "A broken wand made of black, red, or white wood"
+                      ],
+                      [
+                        "3",
+                        "A scroll bearing an incomprehensible formula"
+                      ],
+                      [
+                        "4",
+                        "A purposeless device covered in colored stones that can fold into various enigmatic shapes"
+                      ],
+                      [
+                        "5",
+                        "A pouch or spellbook emblazoned with the triple moon symbol of the Mages of High Sorcery"
+                      ],
+                      [
+                        "6",
+                        "A lens through which you can see Krynn's invisible black moon, Nuitari"
+                      ]
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "feat_grants": [
+          {
+            "initiate of high sorcery|dsotdq": true
+          }
+        ],
+        "additional_spells": null,
+        "feature_grants": {
+          "feats": true
+        },
+        "source_prerequisites": [
+          {
+            "campaign": [
+              "Dragonlance"
+            ]
+          }
+        ],
+        "source_mechanics": {
+          "format": "5etools",
+          "skill_proficiencies": [
+            {
+              "arcana": true,
+              "history": true
+            }
+          ],
+          "tool_proficiencies": [],
+          "language_proficiencies": [
+            {
+              "anyStandard": 2
+            }
+          ],
+          "starting_equipment": [
+            {
+              "_": [
+                "ink (1-ounce bottle)|phb",
+                "ink pen|phb",
+                "common clothes|phb",
                 {
                   "item": "pouch|phb",
                   "containsValue": 1000
@@ -6067,7 +6022,7 @@
         }
       ],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -6227,7 +6182,7 @@
       "source_page": 135,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -6383,7 +6338,7 @@
       "source_page": 136,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -8454,7 +8409,7 @@
       "source_page": 137,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -8666,7 +8621,7 @@
       "source_page": 139,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -9583,7 +9538,7 @@
       "source_page": 140,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -9826,7 +9781,7 @@
         }
       ],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -9989,7 +9944,7 @@
       "source_page": 141,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": null,
@@ -10144,6 +10099,208 @@
     },
     {
       "category": "background",
+      "id": "background.uthgardt_tribe_member",
+      "name": "Uthgardt Tribe Member",
+      "name_en": "Uthgardt Tribe Member",
+      "name_es": "Miembro de la tribu Uthgardt",
+      "source": "SCAG",
+      "source_page": 153,
+      "source_refs": [
+        {
+          "source_id": "source.scag.2015",
+          "page": 153,
+          "url": null
+        }
+      ],
+      "campaign_status": "approved",
+      "data_quality": "source_extracted_pending_mechanical_validation",
+      "restriction": null,
+      "availability": null,
+      "inherits_from": null,
+      "skillProficiencies": [
+        {
+          "athletics": true,
+          "survival": true
+        }
+      ],
+      "toolProficiencies": [
+        {
+          "choose": {
+            "from": [
+              "musical instrument",
+              "anyArtisansTool"
+            ]
+          }
+        }
+      ],
+      "languageProficiencies": [
+        {
+          "anyStandard": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "_": [
+            "hunting trap|phb",
+            "traveler's clothes|phb",
+            {
+              "item": "pouch|phb",
+              "containsValue": 1000
+            }
+          ]
+        },
+        {
+          "a": [
+            {
+              "special": "totemic token"
+            }
+          ],
+          "b": [
+            {
+              "special": "set of tattoos marking your loyalty to Uthgar and your tribal totem"
+            }
+          ]
+        }
+      ],
+      "startingEquipmentText": "A {@item hunting trap|phb}, a totemic token or set of tattoos marking your loyalty to Uthgar and your tribal totem, a set of {@item traveler's clothes|phb}, and a {@item pouch|phb} containing 10 gp",
+      "startingEquipmentLanguage": "en",
+      "startingEquipmentOverriddenFromBase": false,
+      "backgroundFeature": {
+        "name": {
+          "en": "Uthgardt Heritage",
+          "es": "Herencia Uthgardt"
+        },
+        "description": "You have an excellent knowledge of not only your tribe's territory, but also the terrain and natural resources of the rest of the North. You are familiar enough with any wilderness area that you can find twice as much food and water as you normally would when you forage there.\n\nAdditionally, you can call upon the hospitality of your people, and those allied with your tribe, often including members of the druid circles, tribes of nomadic elves, the Harpers, and the priesthoods devoted to the gods of the First Circle.",
+        "description_language": "en",
+        "entries": [
+          "You have an excellent knowledge of not only your tribe's territory, but also the terrain and natural resources of the rest of the North. You are familiar enough with any wilderness area that you can find twice as much food and water as you normally would when you forage there.",
+          "Additionally, you can call upon the hospitality of your people, and those allied with your tribe, often including members of the druid circles, tribes of nomadic elves, the Harpers, and the priesthoods devoted to the gods of the First Circle."
+        ]
+      },
+      "featGrants": [],
+      "additionalSpells": null,
+      "backgroundMechanics": {
+        "skill_proficiencies": [
+          "athletics",
+          "survival"
+        ],
+        "skill_choices": [],
+        "tool_proficiencies": [],
+        "tool_choices": [
+          {
+            "count": 1,
+            "from": [
+              "musical instrument",
+              "anyArtisansTool"
+            ]
+          }
+        ],
+        "languages": [],
+        "language_choices": [
+          {
+            "count": 1,
+            "from_categories": [
+              "anyStandard"
+            ]
+          }
+        ],
+        "starting_equipment": [
+          {
+            "_": [
+              "hunting trap|phb",
+              "traveler's clothes|phb",
+              {
+                "item": "pouch|phb",
+                "containsValue": 1000
+              }
+            ]
+          },
+          {
+            "a": [
+              {
+                "special": "totemic token"
+              }
+            ],
+            "b": [
+              {
+                "special": "set of tattoos marking your loyalty to Uthgar and your tribal totem"
+              }
+            ]
+          }
+        ],
+        "starting_equipment_text": "A {@item hunting trap|phb}, a totemic token or set of tattoos marking your loyalty to Uthgar and your tribal totem, a set of {@item traveler's clothes|phb}, and a {@item pouch|phb} containing 10 gp",
+        "starting_equipment_language": "en",
+        "starting_equipment_overridden_from_base": false,
+        "feature": {
+          "name": {
+            "en": "Uthgardt Heritage",
+            "es": "Herencia Uthgardt"
+          },
+          "description": "You have an excellent knowledge of not only your tribe's territory, but also the terrain and natural resources of the rest of the North. You are familiar enough with any wilderness area that you can find twice as much food and water as you normally would when you forage there.\n\nAdditionally, you can call upon the hospitality of your people, and those allied with your tribe, often including members of the druid circles, tribes of nomadic elves, the Harpers, and the priesthoods devoted to the gods of the First Circle.",
+          "description_language": "en",
+          "entries": [
+            "You have an excellent knowledge of not only your tribe's territory, but also the terrain and natural resources of the rest of the North. You are familiar enough with any wilderness area that you can find twice as much food and water as you normally would when you forage there.",
+            "Additionally, you can call upon the hospitality of your people, and those allied with your tribe, often including members of the druid circles, tribes of nomadic elves, the Harpers, and the priesthoods devoted to the gods of the First Circle."
+          ]
+        },
+        "additional_entries": [],
+        "feat_grants": [],
+        "additional_spells": null,
+        "feature_grants": null,
+        "source_prerequisites": null,
+        "source_mechanics": {
+          "format": "5etools",
+          "skill_proficiencies": [
+            {
+              "athletics": true,
+              "survival": true
+            }
+          ],
+          "tool_proficiencies": [
+            {
+              "choose": {
+                "from": [
+                  "musical instrument",
+                  "anyArtisansTool"
+                ]
+              }
+            }
+          ],
+          "language_proficiencies": [
+            {
+              "anyStandard": 1
+            }
+          ],
+          "starting_equipment": [
+            {
+              "_": [
+                "hunting trap|phb",
+                "traveler's clothes|phb",
+                {
+                  "item": "pouch|phb",
+                  "containsValue": 1000
+                }
+              ]
+            },
+            {
+              "a": [
+                {
+                  "special": "totemic token"
+                }
+              ],
+              "b": [
+                {
+                  "special": "set of tattoos marking your loyalty to Uthgar and your tribal totem"
+                }
+              ]
+            }
+          ],
+          "source_modifications": null
+        }
+      }
+    },
+    {
+      "category": "background",
       "id": "background.variant_criminal_spy",
       "name": "Variant Criminal (Spy)",
       "name_en": "Variant Criminal (Spy)",
@@ -10152,7 +10309,7 @@
       "source_page": 130,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": "background.criminal",
@@ -10365,7 +10522,7 @@
       "source_page": 131,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": "background.entertainer",
@@ -10958,7 +11115,7 @@
       "source_page": 136,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": "background.noble",
@@ -11155,7 +11312,7 @@
       "source_page": 136,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": "background.noble",
@@ -11328,7 +11485,7 @@
       "source_page": 139,
       "source_refs": [],
       "campaign_status": "approved",
-      "data_quality": "mechanically_validated",
+      "data_quality": "source_extracted_pending_mechanical_validation",
       "restriction": null,
       "availability": null,
       "inherits_from": "background.sailor",
@@ -11484,6 +11641,217 @@
               }
             }
           }
+        }
+      }
+    },
+    {
+      "category": "background",
+      "id": "background.waterdhavian_noble",
+      "name": "Waterdhavian Noble",
+      "name_en": "Waterdhavian Noble",
+      "name_es": "Noble de Aguasprofundas",
+      "source": "SCAG",
+      "source_page": 154,
+      "source_refs": [
+        {
+          "source_id": "source.scag.2015",
+          "page": 154,
+          "url": null
+        }
+      ],
+      "campaign_status": "approved",
+      "data_quality": "source_extracted_pending_mechanical_validation",
+      "restriction": null,
+      "availability": null,
+      "inherits_from": null,
+      "skillProficiencies": [
+        {
+          "history": true,
+          "persuasion": true
+        }
+      ],
+      "toolProficiencies": [
+        {
+          "choose": {
+            "from": [
+              "gaming set",
+              "musical instrument"
+            ]
+          }
+        }
+      ],
+      "languageProficiencies": [
+        {
+          "anyStandard": 1
+        }
+      ],
+      "startingEquipment": [
+        {
+          "_": [
+            "fine clothes|phb",
+            {
+              "special": "scroll of pedigree"
+            },
+            {
+              "special": "skin of fine zzar or wine"
+            },
+            {
+              "special": "purse",
+              "containsValue": 2000
+            }
+          ]
+        },
+        {
+          "a": [
+            "signet ring|phb"
+          ],
+          "b": [
+            {
+              "special": "brooch"
+            }
+          ]
+        }
+      ],
+      "startingEquipmentText": "A set of {@item fine clothes|phb}, a {@item signet ring|phb} or brooch, a scroll of pedigree, a skin of fine zzar or wine, and a purse containing 20 gp",
+      "startingEquipmentLanguage": "en",
+      "startingEquipmentOverriddenFromBase": false,
+      "backgroundFeature": {
+        "name": {
+          "en": "Kept in Style",
+          "es": "Vida acomodada"
+        },
+        "description": "While you are in Waterdeep or elsewhere in the North, your house sees to your everyday needs. Your name and signet are sufficient to cover most of your expenses; the inns, taverns, and festhalls you frequent are glad to record your debt and send an accounting to your family's estate in Waterdeep to settle what you owe.\n\nThis advantage enables you to live a comfortable lifestyle without having to pay 2 gp a day for it, or reduces the cost of a wealthy or aristocratic lifestyle by that amount. You may not maintain a less affluent lifestyle and use the difference as income—the benefit is a line of credit, not an actual monetary reward.",
+        "description_language": "en",
+        "entries": [
+          "While you are in Waterdeep or elsewhere in the North, your house sees to your everyday needs. Your name and signet are sufficient to cover most of your expenses; the inns, taverns, and festhalls you frequent are glad to record your debt and send an accounting to your family's estate in Waterdeep to settle what you owe.",
+          "This advantage enables you to live a comfortable lifestyle without having to pay 2 gp a day for it, or reduces the cost of a wealthy or aristocratic lifestyle by that amount. You may not maintain a less affluent lifestyle and use the difference as income—the benefit is a line of credit, not an actual monetary reward."
+        ]
+      },
+      "featGrants": [],
+      "additionalSpells": null,
+      "backgroundMechanics": {
+        "skill_proficiencies": [
+          "history",
+          "persuasion"
+        ],
+        "skill_choices": [],
+        "tool_proficiencies": [],
+        "tool_choices": [
+          {
+            "count": 1,
+            "from": [
+              "gaming set",
+              "musical instrument"
+            ]
+          }
+        ],
+        "languages": [],
+        "language_choices": [
+          {
+            "count": 1,
+            "from_categories": [
+              "anyStandard"
+            ]
+          }
+        ],
+        "starting_equipment": [
+          {
+            "_": [
+              "fine clothes|phb",
+              {
+                "special": "scroll of pedigree"
+              },
+              {
+                "special": "skin of fine zzar or wine"
+              },
+              {
+                "special": "purse",
+                "containsValue": 2000
+              }
+            ]
+          },
+          {
+            "a": [
+              "signet ring|phb"
+            ],
+            "b": [
+              {
+                "special": "brooch"
+              }
+            ]
+          }
+        ],
+        "starting_equipment_text": "A set of {@item fine clothes|phb}, a {@item signet ring|phb} or brooch, a scroll of pedigree, a skin of fine zzar or wine, and a purse containing 20 gp",
+        "starting_equipment_language": "en",
+        "starting_equipment_overridden_from_base": false,
+        "feature": {
+          "name": {
+            "en": "Kept in Style",
+            "es": "Vida acomodada"
+          },
+          "description": "While you are in Waterdeep or elsewhere in the North, your house sees to your everyday needs. Your name and signet are sufficient to cover most of your expenses; the inns, taverns, and festhalls you frequent are glad to record your debt and send an accounting to your family's estate in Waterdeep to settle what you owe.\n\nThis advantage enables you to live a comfortable lifestyle without having to pay 2 gp a day for it, or reduces the cost of a wealthy or aristocratic lifestyle by that amount. You may not maintain a less affluent lifestyle and use the difference as income—the benefit is a line of credit, not an actual monetary reward.",
+          "description_language": "en",
+          "entries": [
+            "While you are in Waterdeep or elsewhere in the North, your house sees to your everyday needs. Your name and signet are sufficient to cover most of your expenses; the inns, taverns, and festhalls you frequent are glad to record your debt and send an accounting to your family's estate in Waterdeep to settle what you owe.",
+            "This advantage enables you to live a comfortable lifestyle without having to pay 2 gp a day for it, or reduces the cost of a wealthy or aristocratic lifestyle by that amount. You may not maintain a less affluent lifestyle and use the difference as income—the benefit is a line of credit, not an actual monetary reward."
+          ]
+        },
+        "additional_entries": [],
+        "feat_grants": [],
+        "additional_spells": null,
+        "feature_grants": null,
+        "source_prerequisites": null,
+        "source_mechanics": {
+          "format": "5etools",
+          "skill_proficiencies": [
+            {
+              "history": true,
+              "persuasion": true
+            }
+          ],
+          "tool_proficiencies": [
+            {
+              "choose": {
+                "from": [
+                  "gaming set",
+                  "musical instrument"
+                ]
+              }
+            }
+          ],
+          "language_proficiencies": [
+            {
+              "anyStandard": 1
+            }
+          ],
+          "starting_equipment": [
+            {
+              "_": [
+                "fine clothes|phb",
+                {
+                  "special": "scroll of pedigree"
+                },
+                {
+                  "special": "skin of fine zzar or wine"
+                },
+                {
+                  "special": "purse",
+                  "containsValue": 2000
+                }
+              ]
+            },
+            {
+              "a": [
+                "signet ring|phb"
+              ],
+              "b": [
+                {
+                  "special": "brooch"
+                }
+              ]
+            }
+          ],
+          "source_modifications": null
         }
       }
     },
