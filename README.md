@@ -465,3 +465,11 @@ QA previsto: `node --check creator-personarum.js`, `node audit/creator-personaru
 ## Creator Personarum — idioma global por jugador (30/10/2026)
 
 El botón de idioma del encabezado alterna español e inglés para toda la interfaz de Creator Personarum, incluidos textos y opciones dinámicas. La preferencia se persiste por jugador en `banda.creator-personarum.language.v1.player.<playerId>` y se restaura al seleccionar nuevamente a esa persona. Si no existe preferencia individual, se usa español. No se hereda la antigua preferencia global sin identidad de jugador. El autosave de cada personaje permanece independiente. La experiencia móvil y las demás fichas no se modificaron. QA estático y smoke tests Playwright de escritorio aprobados en GitHub Actions (run `40993496833`, commit `e54c1b61425936b19cf7d92304486c1f86c9c548`). Durante QA se corrigió la actualización de opciones dentro de grupos de deidades para evitar una excepción de navegador que impedía inicializar el resto del creador. QA móvil queda fuera de este paso.
+
+
+## Creator Personarum — reconciliación de trasfondos (02/01/2027)
+
+- Cotejo con `character-data/campaign/background-decisions.json` y `character-data/rules/backgrounds/backgrounds.json` del canon de Firmamentum: 50 aprobados (33 validados mecánicamente, 17 pendientes), no 53. Se retiran Uthgardt Tribe Member, Waterdhavian Noble y Mage of High Sorcery, los tres expresamente excluidos. El generador deja de exigir el resumen obsoleto de 52 + 1 condicional y comprueba coincidencia con las decisiones vigentes.
+- Las elecciones de idiomas y herramientas de trasfondo ahora se guardan y restauran por personaje; al cambiar de trasfondo no se arrastran las elecciones anteriores. Los registros antiguos no se inventan ni se rellenan automáticamente.
+- QA real en Chromium aislado con datos locales: 50 opciones visibles, tres exclusiones ausentes, idiomas/herramientas guardados, cambio de jugador separado, retorno y recarga conservan las elecciones, cambio de trasfondo las limpia. No se accedió a Sheets real ni a fichas reales.
+- Quedan pendientes la auditoría completa de dotes y la progresión mecánica secuencial y multiclase. No considerar el export de actor como requisito de este creador; seguir la orden de trabajo del Director.
