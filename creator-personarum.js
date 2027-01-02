@@ -1222,6 +1222,7 @@
     window.dispatchEvent(new CustomEvent('creator-personarum:reset-spells'));
     window.dispatchEvent(new CustomEvent('creator-personarum:reset-class-skills'));
     window.dispatchEvent(new CustomEvent('creator-personarum:reset-background-skills'));
+    window.dispatchEvent(new CustomEvent('creator-personarum:reset-background-choices'));
     window.dispatchEvent(new CustomEvent('creator-personarum:reset-lineage-skills'));
     window.dispatchEvent(new CustomEvent('creator-personarum:reset-lineage-selectors'));
     classSelect.dispatchEvent(new Event('change', { bubbles: true }));
@@ -1473,6 +1474,16 @@
     return title ? title.textContent.trim() : '';
   }
 
+  function readBackgroundChoiceMap(inputId) {
+    try {
+      const parsed = JSON.parse(document.getElementById(inputId)?.value || '{}');
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+      return Object.fromEntries(Object.entries(parsed)
+        .filter(([key, values]) => /^(group-|tool-group-)[a-z0-9-]+$/.test(key) && Array.isArray(values))
+        .map(([key, values]) => [key, [...new Set(values.filter(value => typeof value === 'string'))]]));
+    } catch (_) { return {}; }
+  }
+
   function readFormValues() {
     const lineageChoice = lineageSelect.value;
     const raceFamily = document.getElementById('creator-race')?.value || '';
@@ -1583,6 +1594,8 @@
       selectedSpells,
       selectedClassSkills,
       selectedBackgroundSkills,
+      selectedBackgroundLanguages: readBackgroundChoiceMap('creator-selected-background-languages'),
+      selectedBackgroundTools: readBackgroundChoiceMap('creator-selected-background-tools'),
       selectedBackgroundEquipment,
       selectedLineageSkills,
       selectedLineageAbilities,
@@ -1842,6 +1855,13 @@
           ? draft.selectedBackgroundEquipment : {}
       );
       backgroundSelect.value = draft.background || '';
+      for (const [inputId, selections] of [
+        ['creator-selected-background-languages', draft.selectedBackgroundLanguages],
+        ['creator-selected-background-tools', draft.selectedBackgroundTools]
+      ]) {
+        const input = document.getElementById(inputId);
+        if (input) input.value = JSON.stringify(selections && typeof selections === 'object' && !Array.isArray(selections) ? selections : {});
+      }
       zodiacMarkSelect.value = typeof draft.zodiacalMark === 'string' ? draft.zodiacalMark : '';
       updateZodiacMarkDetails(draft.zodiacalChoices || {});
       renderCosmicMarkConditions(
@@ -1853,6 +1873,13 @@
         detail: {
           background: backgroundSelect.value,
           skills: Array.isArray(draft.selectedBackgroundSkills) ? draft.selectedBackgroundSkills : []
+        }
+      }));
+      window.dispatchEvent(new CustomEvent('creator-personarum:restore-background-choices', {
+        detail: {
+          background: draft.background || '',
+          languages: draft.selectedBackgroundLanguages || {},
+          tools: draft.selectedBackgroundTools || {}
         }
       }));
       window.dispatchEvent(new CustomEvent('creator-personarum:restore-background-equipment', {
@@ -1977,6 +2004,8 @@
       selectedSpells: values.selectedSpells,
       selectedClassSkills: values.selectedClassSkills,
       selectedBackgroundSkills: values.selectedBackgroundSkills,
+      selectedBackgroundLanguages: values.selectedBackgroundLanguages || {},
+      selectedBackgroundTools: values.selectedBackgroundTools || {},
       selectedBackgroundEquipment: values.selectedBackgroundEquipment || {},
       selectedLineageSkills: values.selectedLineageSkills,
       selectedLineageLanguages,

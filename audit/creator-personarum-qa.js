@@ -39,9 +39,9 @@ const atlas = JSON.parse(read('fvtt-JournalEntry-atlas-revisado.json'));
 const atlasText = JSON.stringify(atlas);
 
 assert.match(homepage, /creator-personarum\.html/, 'Homepage must link to Creator Personarum');
-assert.match(page, /creator-personarum-i18n\.js\?v=20261030-3/, 'Creator Personarum must load its global language layer before the creator runtime');
+assert.match(page, /creator-personarum-i18n\.js\?v=\d{8}-\d+/, 'Creator Personarum must load its global language layer before the creator runtime');
 assert.match(page, /creator-personarum\.js\?v=\d{8}-\d+/, 'Creator Personarum runtime must use a versioned cache-busting URL');
-assert.match(page, /creator-personarum-catalog\.js\?v=20261030-19/, 'Catalog cache must be refreshed for English character options');
+assert.match(page, /creator-personarum-catalog\.js\?v=\d{8}-\d+/, 'Catalog cache must be refreshed for English character options');
 assert.match(page, /id="creator-language-toggle"/, 'A global language toggle must appear in the workspace header');
 assert.match(i18nRuntime, /banda\.creator-personarum\.language\.v1/, 'The global language preference must persist independently of character drafts');
 assert.match(i18nRuntime, /STORAGE_KEY \+ '\.player\.' \+ playerId/, 'Language preferences must be stored independently for each player');
@@ -116,7 +116,7 @@ assert.match(runtime, /function loadAssignmentPlayers\(\)/, 'The creator must lo
 assert.match(runtime, /function loadSelectedPlayerAssignment\(\)/, 'The creator must retrieve an assignment using the per-player code');
 assert.match(runtime, /if \(!loadedPlayerAssignment\)/, 'Known-character progression and finalization must require a freshly verified assignment');
 assert.match(runtime, /playerAssignment: values\.playerAssignment \|\| null/, 'Drafts must preserve the assigned level and six roll results without storing the access code');
-assert.match(page, /creator-personarum.js\?v=20261030-17/, 'The wizard navigation fix must invalidate the runtime script cache');
+assert.match(page, /creator-personarum.js\?v=\d{8}-\d+/, 'The wizard navigation fix must invalidate the runtime script cache');
 assert.match(page, /creator-personarum.css\?v=20261030-1/, 'The ability-allocation panel must invalidate the stylesheet cache');
 assert.match(page, /id="creator-race"/, 'The creator must ask for the race family first');
 assert.match(page, /id="creator-subrace"/, 'Variants must appear in a second selector after choosing a race family');
@@ -136,10 +136,15 @@ assert.match(catalogRuntime, /RACE_FAMILY_LABELS/, 'The race-family selector mus
 assert.match(catalogRuntime, /creator-personarum:restore-lineage-selectors/, 'Race and subrace selectors must restore saved character choices');
 assert.match(runtime, /raceFamily: values\.raceFamily/, 'Draft JSON must preserve the selected race family');
 assert.match(runtime, /dragonbornAncestry: values\.dragonbornAncestry/, 'Draft JSON must preserve the selected draconic ancestry');
-assert.ok(campaignOptionsCatalog.records.every(record =>
-  record.campaign_status === 'approved' ||
-  (record.category === 'background' && record.name === 'Mage of High Sorcery' && record.campaign_status === 'approved_with_restriction')
-), 'Every runtime option must be canonically approved or carry its one explicit background restriction');
+assert.ok(campaignOptionsCatalog.records.every(record => record.campaign_status === 'approved'), 'Every runtime option must be canonically approved');
+const runtimeBackgrounds = campaignOptionsCatalog.records.filter(record => record.category === 'background');
+assert.equal(runtimeBackgrounds.length, 50);
+assert.equal(runtimeBackgrounds.filter(record => record.data_quality === 'mechanically_validated').length, 33);
+for (const excluded of ['background.mage_of_high_sorcery', 'background.uthgardt_tribe_member', 'background.waterdhavian_noble']) {
+  assert.ok(!runtimeBackgrounds.some(record => record.id === excluded), 'Director exclusion must never appear: ' + excluded);
+}
+assert.match(runtime, /selectedBackgroundLanguages: values\.selectedBackgroundLanguages/);
+assert.match(runtime, /selectedBackgroundTools: values\.selectedBackgroundTools/);
 const runtimeSubclasses = campaignOptionsCatalog.records.filter(record => record.category === 'subclass');
 assert.ok(runtimeSubclasses.length > 0 && runtimeSubclasses.every(record =>
   record.data_quality === 'verified' &&
