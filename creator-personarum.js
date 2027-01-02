@@ -2475,6 +2475,17 @@
     const foundrySavingThrows = Object.fromEntries(
       (savingThrowsByClass[normalizedClassName] || []).map(ability => [ability, { proficient: 1 }])
     );
+    // Preserve the Director's assigned raw scores without applying lineage or feat bonuses.
+    // Missing/invalid scores remain unset so Foundry can use its own defaults.
+    const foundryAbilities = { ...foundrySavingThrows };
+    if (draft.abilityScores && typeof draft.abilityScores === 'object' && !Array.isArray(draft.abilityScores)) {
+      for (const key of ['str', 'dex', 'con', 'int', 'wis', 'cha']) {
+        const score = draft.abilityScores[key];
+        if (Number.isInteger(score) && score >= 0) {
+          foundryAbilities[key] = { ...foundryAbilities[key], value: score };
+        }
+      }
+    }
     const spellChoices = Array.isArray(draft.selectedSpells)
       ? draft.selectedSpells.map(spell => spell && typeof spell.name === 'string' ? spell.name : '').filter(Boolean)
       : [];
@@ -2569,7 +2580,7 @@
       name: actorName,
       type: 'character',
       system: {
-        abilities: foundrySavingThrows,
+        abilities: foundryAbilities,
         skills: foundrySkills,
         traits: {
           languages: {

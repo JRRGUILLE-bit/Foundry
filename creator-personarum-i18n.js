@@ -183,7 +183,7 @@
     'PROPONER HISTORIA DESDE MIS ELECCIONES': 'SUGGEST A STORY FROM MY CHOICES',
     'La propuesta usará los datos que elijas y separará el resumen oficial del Atlas del texto creativo.': 'The suggestion will use your choices and keep the Atlas’s official summary separate from creative text.',
     'Este relato pertenece a tu personaje. No agrega ni modifica hechos canónicos del Atlas.': 'This story belongs to your character. It does not add to or change canonical facts in the Atlas.',
-    '«Exportar actor base» crea un Actor de Foundry con estas elecciones en la biografía. Todavía no convierte clases, linajes, dotes ni conjuros en elementos mecánicos del sistema; conservá también el JSON del borrador.': '“Export base actor” creates a Foundry Actor with these choices in its biography. Classes, lineages, feats, and spells are not yet converted into system mechanics; keep the draft JSON as well.',
+    '«Exportar actor base» conserva las tiradas asignadas como características base y las elecciones en la biografía. Todavía no aplica bonificadores de linaje ni convierte clases, linajes, dotes o conjuros en elementos mecánicos del sistema; conservá también el JSON del borrador.': '“Export base actor” preserves the assigned rolls as base ability scores and the choices in the biography. Lineage bonuses are not yet applied, and classes, lineages, feats, and spells are not yet converted into system items; keep the draft JSON as well.',
     'GUARDAR BORRADOR': 'SAVE DRAFT',
     'SÍ, TERMINÉ MI PERSONAJE': 'I HAVE FINISHED MY CHARACTER',
     'EXPORTAR JSON': 'EXPORT JSON',
